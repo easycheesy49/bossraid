@@ -13,7 +13,7 @@ extends CharacterBody2D
 const attack_damage : float = 5.0
 const block_damage_reduction : float = 0.5
 const max_health : float = 100.0
-const SPEED = 300.0
+const SPEED = 400.0
 #const JUMP_VELOCITY = -400.0
 
 func _ready() -> void:
@@ -23,17 +23,22 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	if Input.is_anything_pressed():
-		if Input.is_action_pressed("block"):
-			actionComponent.block(true)
-		elif !Input.is_action_pressed("block"):
-			actionComponent.block(false)
-		
-		
-		if Input.is_action_just_pressed("attack"):
-			#aim_attack_sprite()
-			actionComponent.attack()
-			pass
+	if get_tree().paused == false:
+		if Input.is_anything_pressed():
+			if Input.is_action_pressed("block"):
+				print("block")
+				actionComponent.block(true)
+			else:
+				actionComponent.block(false)
+			
+			
+			if Input.is_action_just_pressed("attack"):
+				#aim_attack_sprite()
+				actionComponent.attack()
+				pass
+			
+			if Input.is_action_just_pressed("talk"):
+				SignalBus.start_dialogue.emit()
 	
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	#print(direction)
@@ -66,6 +71,7 @@ func readyHealthComponent() -> void:
 	healthComponent.body = self
 	healthComponent.max_health = max_health
 	healthComponent.sprite = sprite
+	healthComponent.self_modulate = Color.WHITE
 	healthComponent.healthbar = healthbar
 	healthComponent.iFrameTimer = iFrameTimer
 	

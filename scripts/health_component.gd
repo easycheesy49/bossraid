@@ -3,6 +3,7 @@ extends Node
 
 @export var body : CharacterBody2D
 @export var sprite : Sprite2D
+@export var self_modulate : Color
 @export var healthbar : TextureProgressBar
 @export var damage_reduction : float = 1.0
 
@@ -24,6 +25,10 @@ func deal_damage(enemyHC : HealthComponent, damage : float) -> void:
 func take_damage(damage : float) -> void:
 	if not iFrameTimer or iFrameTimer.is_stopped():
 		current_health = current_health - (damage * damage_reduction)
+		
+		var tween = create_tween()
+		sprite.self_modulate = Color.RED
+		tween.tween_property(sprite, "self_modulate", self_modulate, 0.3)
 		check_health()
 		if iFrameTimer:
 			iFrameTimer.start()
