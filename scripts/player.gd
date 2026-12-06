@@ -26,11 +26,10 @@ func _physics_process(delta: float) -> void:
 	if get_tree().paused == false:
 		if Input.is_anything_pressed():
 			if Input.is_action_pressed("block"):
-				print("block")
+				#print("block")
 				actionComponent.block(true)
-			else:
+			if !Input.is_action_pressed("block"):
 				actionComponent.block(false)
-			
 			
 			if Input.is_action_just_pressed("attack"):
 				#aim_attack_sprite()
@@ -39,6 +38,10 @@ func _physics_process(delta: float) -> void:
 			
 			if Input.is_action_just_pressed("talk"):
 				SignalBus.start_dialogue.emit()
+		else:
+			actionComponent.block(false)
+	
+	
 	
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	#print(direction)

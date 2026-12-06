@@ -17,32 +17,58 @@ extends Node
 
 var currently_parrying : bool = false
 var currently_blocking : bool = false
+var currently_unblocking : bool = false
+
 var currently_attacking : bool = false
 
-func block(is_blocking : bool) -> void: # SPAGHETTI FORGETTI, Rework this.
-	if is_blocking == true and currently_blocking == false:
-		if parry_cooldown.is_stopped() and parry_to_block_cooldown.is_stopped():
-			parry_cooldown.start()
-			currently_blocking = true
-			movementComponent.speed /= 2
-			healthComponent.damage_reduction = 0.0
-			sprite.self_modulate = Color.BLUE
-			parry_to_block_cooldown.start()
-			await parry_to_block_cooldown.timeout
-			healthComponent.damage_reduction = block_damage_reduction
-			sprite.self_modulate = Color.SKY_BLUE
-			healthComponent.self_modulate = Color.SKY_BLUE
-			if not currently_blocking:
-				movementComponent.speed = player_speed
-				healthComponent.damage_reduction = 1.0
-				sprite.self_modulate = Color.WHITE
-				healthComponent.self_modulate = Color.WHITE
-	elif is_blocking == false and currently_blocking == true:
-		currently_blocking = false
-		movementComponent.speed = player_speed
-		healthComponent.damage_reduction = 1.0
-		sprite.self_modulate = Color.WHITE
+func block(is_blocking : bool) -> void:
+	if is_blocking == true:
+		parry()
+		pass
+	elif is_blocking != true:
+		unblock()
+	pass
+
+func parry() -> void:
+	currently_unblocking = false
+	
+	if currently_parrying == true: return
+	if not parry_cooldown.is_stopped(): return
+	print("parry")
+	currently_parrying = true
+	
+	movementComponent.speed = player_speed / 2
+	block_damage_reduction = 0.0
+	healthComponent.damage_reduction = block_damage_reduction
+	#healthComponent.self_modulate = Color.YELLOW
+	sprite.self_modulate = Color.BLUE
+	await get_tree().create_timer(10.0/60.0).timeout
+	if currently_unblocking != true:
+		then_block()
+	pass
+
+func then_block() -> void:
+	currently_blocking = true
+	print("block")
+	block_damage_reduction = 0.4
+	healthComponent.damage_reduction = block_damage_reduction
+	#healthComponent.self_modulate = Color.SKY_BLUE
+	sprite.self_modulate = Color.SKY_BLUE
+
+func unblock() -> void:
+	if currently_parrying != true: return
+	
+	if currently_blocking == true:
+		print("dodge")
+		currently_unblocking = true
 		healthComponent.self_modulate = Color.WHITE
+		sprite.self_modulate = Color.WHITE
+		movementComponent.speed = player_speed
+		block_damage_reduction = 1.0
+		healthComponent.damage_reduction = block_damage_reduction
+		currently_blocking = false
+		currently_parrying = false
+		parry_cooldown.start()
 	pass
 
 func attack() -> void:

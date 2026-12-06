@@ -26,12 +26,13 @@ func take_damage(damage : float) -> void:
 	if not iFrameTimer or iFrameTimer.is_stopped():
 		current_health = current_health - (damage * damage_reduction)
 		
-		var tween = create_tween()
-		sprite.self_modulate = Color.RED
-		tween.tween_property(sprite, "self_modulate", self_modulate, 0.3)
-		check_health()
-		if iFrameTimer:
-			iFrameTimer.start()
+		if damage_reduction > 0.0:
+			var tween = create_tween()
+			sprite.self_modulate = Color.RED
+			tween.tween_property(sprite, "self_modulate", self_modulate, 0.3)
+			check_health()
+			if iFrameTimer:
+				iFrameTimer.start()
 	pass
 
 func die() -> void:
