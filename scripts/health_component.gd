@@ -28,7 +28,7 @@ func take_damage(damage : float) -> void:
 		
 		if damage_reduction > 0.0:
 			var tween = create_tween()
-			sprite.self_modulate = Color.RED
+			sprite.self_modulate = Color.DARK_RED
 			tween.tween_property(sprite, "self_modulate", self_modulate, 0.3)
 			check_health()
 			if iFrameTimer:

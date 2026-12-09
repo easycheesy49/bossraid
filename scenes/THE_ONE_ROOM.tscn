@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://ctw8rerypip4p"]
 
 [ext_resource type="Script" uid="uid://cfqwcg5w8v6eb" path="res://scripts/player.gd" id="1_3tx0e"]
+[ext_resource type="Script" uid="uid://c8p1myy8ia6xv" path="res://scripts/the_one_room.gd" id="1_epu0f"]
 [ext_resource type="Texture2D" uid="uid://cgxcwquwr5nr7" path="res://assets/icon.svg" id="1_uvgo4"]
 [ext_resource type="Script" uid="uid://b5wcst8q2v14b" path="res://scripts/movement_component.gd" id="3_sikdj"]
 [ext_resource type="Script" uid="uid://cb86m20wh0jnq" path="res://scripts/healthbar.gd" id="6_2a0ou"]
@@ -16,6 +17,8 @@
 [ext_resource type="Script" uid="uid://cylbglslijtud" path="res://scripts/dialogue_component.gd" id="13_gjqqo"]
 [ext_resource type="PackedScene" uid="uid://bcwvmi0thd834" path="res://dialogue_control_node.tscn" id="15_f5ust"]
 [ext_resource type="Script" uid="uid://k4fpcl6laeoi" path="res://scripts/dialogue_area_2d.gd" id="15_k0jg8"]
+[ext_resource type="Script" uid="uid://b47oeyutdb8xl" path="res://scripts/tutorial_tommy.gd" id="17_jewfq"]
+[ext_resource type="Script" uid="uid://cspheombvpeyl" path="res://scenes/flash_screen.gd" id="19_odyh0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3tx0e"]
 texture = ExtResource("1_uvgo4")
@@ -185,6 +188,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v3uh2"]
+size = Vector2(55, 56)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ithb8"]
 size = Vector2(129, 129)
@@ -196,8 +200,10 @@ size = Vector2(142, 142)
 size = Vector2(308, 330)
 
 [node name="Node2D" type="Node2D" unique_id=610395339]
+script = ExtResource("1_epu0f")
 
 [node name="mapLayer" type="TileMapLayer" parent="." unique_id=452305773]
+position = Vector2(-69, -243)
 tile_map_data = PackedByteArray("AADd/+z/AAAAAAQAAADd/+3/AAAAAAUAAADd/+7/AAAAAAYAAADd/+//AAAAAAcAAADe/+z/AAABAAQAAADe/+3/AAABAAUAAADe/+7/AAABAAYAAADe/+//AAABAAcAAADd////AAAAAAcAAADd/wAAAAAAAAAAAADd/wEAAAAAAAEAAADd/wIAAAAAAAIAAADe////AAABAAcAAADe/wAAAAABAAAAAADe/wEAAAABAAEAAADe/wIAAAABAAIAAADd/wMAAAAAAAMAAADd/wQAAAAAAAQAAADd/wUAAAAAAAUAAADd/wYAAAAAAAYAAADe/wMAAAABAAMAAADe/wQAAAABAAQAAADe/wUAAAABAAUAAADe/wYAAAABAAYAAADd/w8AAAAAAAcAAADd/xAAAAAAAAAAAADd/xEAAAAAAAEAAADd/xIAAAAAAAIAAADe/w8AAAABAAcAAADe/xAAAAABAAAAAADe/xEAAAABAAEAAADe/xIAAAABAAIAAADd/xMAAAAAAAMAAADd/xQAAAAAAAQAAADd/xUAAAAAAAUAAADd/xYAAAAAAAYAAADe/xMAAAABAAMAAADe/xQAAAABAAQAAADe/xUAAAABAAUAAADe/xYAAAABAAYAAADd/wcAAAAAAAcAAADd/wgAAAAAAAAAAADd/wkAAAAAAAEAAADd/woAAAAAAAIAAADe/wcAAAABAAcAAADe/wgAAAABAAAAAADe/wkAAAABAAEAAADe/woAAAABAAIAAADd//f/AAAAAAcAAADd//j/AAAAAAAAAADd//n/AAAAAAEAAADd//r/AAAAAAIAAADe//f/AAABAAcAAADe//j/AAABAAAAAADe//n/AAABAAEAAADe//r/AAABAAIAAADd//v/AAAAAAMAAADd//z/AAAAAAQAAADd//3/AAAAAAUAAADd//7/AAAAAAYAAADe//v/AAABAAMAAADe//z/AAABAAQAAADe//3/AAABAAUAAADe//7/AAABAAYAAADd//P/AAAAAAMAAADd//T/AAAAAAQAAADd//X/AAAAAAUAAADd//b/AAAAAAYAAADe//P/AAABAAMAAADe//T/AAABAAQAAADe//X/AAABAAUAAADe//b/AAABAAYAAADw/xcAAAADAAYAAADw/xgAAAADAAcAAADx/xcAAAAEAAYAAADx/xgAAAAEAAcAAADy/xcAAAAFAAYAAADy/xgAAAAFAAcAAADz/xcAAAAGAAYAAADz/xgAAAAGAAcAAAD0/xcAAAAHAAYAAAD0/xgAAAAHAAcAAAD1/xcAAAAAAAYAAAD1/xgAAAAAAAcAAAD2/xcAAAABAAYAAAD2/xgAAAABAAcAAAD3/xcAAAACAAYAAAD3/xgAAAACAAcAAAArAP//AAAGAAQAAAArAAAAAAAGAAUAAAArAAEAAAAGAAYAAAArAAIAAAAGAAcAAAAsAP//AAAHAAQAAAAsAAAAAAAHAAUAAAAsAAEAAAAHAAYAAAAsAAIAAAAHAAcAAAAAAOj/AAADAAAAAAAAAOn/AAADAAEAAAABAOj/AAAEAAAAAAABAOn/AAAEAAEAAAACAOj/AAAFAAAAAAACAOn/AAAFAAEAAAADAOj/AAAGAAAAAAADAOn/AAAGAAEAAAD4/+j/AAADAAAAAAD4/+n/AAADAAEAAAD5/+j/AAAEAAAAAAD5/+n/AAAEAAEAAAD6/+j/AAAFAAAAAAD6/+n/AAAFAAEAAAD7/+j/AAAGAAAAAAD7/+n/AAAGAAEAAAD0/+j/AAAHAAAAAAD0/+n/AAAHAAEAAAD1/+j/AAAAAAAAAAD1/+n/AAAAAAEAAAD2/+j/AAABAAAAAAD2/+n/AAABAAEAAAD3/+j/AAACAAAAAAD3/+n/AAACAAEAAADw/+j/AAADAAAAAADw/+n/AAADAAEAAADx/+j/AAAEAAAAAADx/+n/AAAEAAEAAADy/+j/AAAFAAAAAADy/+n/AAAFAAEAAADz/+j/AAAGAAAAAADz/+n/AAAGAAEAAAD8/+j/AAAHAAAAAAD8/+n/AAAHAAEAAAD9/+j/AAAAAAAAAAD9/+n/AAAAAAEAAAD+/+j/AAABAAAAAAD+/+n/AAABAAEAAAD//+j/AAACAAAAAAD//+n/AAACAAEAAAArAOv/AAAGAAAAAAArAOz/AAAGAAEAAAArAO3/AAAGAAIAAAArAO7/AAAGAAMAAAArAPf/AAAGAAQAAAArAPj/AAAGAAUAAAArAPn/AAAGAAYAAAArAPr/AAAGAAcAAAAsAPP/AAAHAAAAAAAsAPT/AAAHAAEAAAAsAPX/AAAHAAIAAAAsAPb/AAAHAAMAAAArAPP/AAAGAAAAAAArAPT/AAAGAAEAAAArAPX/AAAGAAIAAAArAPb/AAAGAAMAAAAAABcAAAADAAYAAAAAABgAAAADAAcAAAABABcAAAAEAAYAAAABABgAAAAEAAcAAAACABcAAAAFAAYAAAACABgAAAAFAAcAAAADABcAAAAGAAYAAAADABgAAAAGAAcAAAAIABcAAAADAAYAAAAIABgAAAADAAcAAAAJABcAAAAEAAYAAAAJABgAAAAEAAcAAAAKABcAAAAFAAYAAAAKABgAAAAFAAcAAAALABcAAAAGAAYAAAALABgAAAAGAAcAAADd/+j/AAAAAAAAAADd/+n/AAAAAAEAAADd/+r/AAAAAAIAAADd/+v/AAAAAAMAAADe/+j/AAABAAAAAADe/+n/AAABAAEAAADe/+r/AAABAAIAAADe/+v/AAABAAMAAADd//D/AAAAAAAAAADd//H/AAAAAAEAAADd//L/AAAAAAIAAADe//D/AAABAAAAAADe//H/AAABAAEAAADe//L/AAABAAIAAADd/wsAAAAAAAMAAADd/wwAAAAAAAQAAADd/w0AAAAAAAUAAADd/w4AAAAAAAYAAADe/wsAAAABAAMAAADe/wwAAAABAAQAAADe/w0AAAABAAUAAADe/w4AAAABAAYAAADd/xcAAAAAAAYAAADe/xcAAAABAAYAAADd/xgAAAAAAAcAAADe/xgAAAABAAcAAADf/xcAAAACAAYAAADf/xgAAAACAAcAAADg/xcAAAADAAYAAADg/xgAAAADAAcAAADh/xcAAAAEAAYAAADh/xgAAAAEAAcAAADi/xcAAAAFAAYAAADi/xgAAAAFAAcAAADj/xcAAAAGAAYAAADj/xgAAAAGAAcAAADk/xcAAAAHAAYAAADk/xgAAAAHAAcAAADl/xcAAAAAAAYAAADl/xgAAAAAAAcAAADm/xcAAAABAAYAAADm/xgAAAABAAcAAADn/xcAAAACAAYAAADn/xgAAAACAAcAAADo/xcAAAADAAYAAADo/xgAAAADAAcAAADp/xcAAAAEAAYAAADp/xgAAAAEAAcAAADq/xcAAAAFAAYAAADq/xgAAAAFAAcAAADr/xcAAAAGAAYAAADr/xgAAAAGAAcAAADs/xcAAAAHAAYAAADs/xgAAAAHAAcAAADt/xcAAAAAAAYAAADt/xgAAAAAAAcAAADu/xcAAAABAAYAAADu/xgAAAABAAcAAADv/xcAAAACAAYAAADv/xgAAAACAAcAAAD4/xcAAAADAAYAAAD4/xgAAAADAAcAAAD5/xcAAAAEAAYAAAD5/xgAAAAEAAcAAAD6/xcAAAAFAAYAAAD6/xgAAAAFAAcAAAD7/xcAAAAGAAYAAAD7/xgAAAAGAAcAAAD8/xcAAAAHAAYAAAD8/xgAAAAHAAcAAAD9/xcAAAAAAAYAAAD9/xgAAAAAAAcAAAD+/xcAAAABAAYAAAD+/xgAAAABAAcAAAD//xcAAAACAAYAAAD//xgAAAACAAcAAAAEABcAAAAHAAYAAAAEABgAAAAHAAcAAAAFABcAAAAAAAYAAAAFABgAAAAAAAcAAAAGABcAAAABAAYAAAAGABgAAAABAAcAAAAHABcAAAACAAYAAAAHABgAAAACAAcAAAAMABcAAAAHAAYAAAAMABgAAAAHAAcAAAANABcAAAAAAAYAAAANABgAAAAAAAcAAAAOABcAAAABAAYAAAAOABgAAAABAAcAAAAPABcAAAACAAYAAAAPABgAAAACAAcAAAAQABcAAAADAAYAAAAQABgAAAADAAcAAAARABcAAAAEAAYAAAARABgAAAAEAAcAAAASABcAAAAFAAYAAAASABgAAAAFAAcAAAATABcAAAAGAAYAAAATABgAAAAGAAcAAAAUABcAAAAHAAYAAAAUABgAAAAHAAcAAAAVABcAAAAAAAYAAAAVABgAAAAAAAcAAAAWABcAAAABAAYAAAAWABgAAAABAAcAAAAXABcAAAACAAYAAAAXABgAAAACAAcAAAAYABcAAAADAAYAAAAYABgAAAADAAcAAAAZABcAAAAEAAYAAAAZABgAAAAEAAcAAAAaABcAAAAFAAYAAAAaABgAAAAFAAcAAAAbABcAAAAGAAYAAAAbABgAAAAGAAcAAAAcABcAAAAHAAYAAAAcABgAAAAHAAcAAAAdABcAAAAAAAYAAAAdABgAAAAAAAcAAAAeABcAAAABAAYAAAAeABgAAAABAAcAAAAfABcAAAACAAYAAAAfABgAAAACAAcAAAAgABcAAAADAAYAAAAgABgAAAADAAcAAAAhABcAAAAEAAYAAAAhABgAAAAEAAcAAAAiABcAAAAFAAYAAAAiABgAAAAFAAcAAAAjABcAAAAGAAYAAAAjABgAAAAGAAcAAAAkABcAAAAHAAYAAAAkABgAAAAHAAcAAAAlABcAAAAAAAYAAAAlABgAAAAAAAcAAAAmABcAAAABAAYAAAAmABgAAAABAAcAAAAnABcAAAACAAYAAAAnABgAAAACAAcAAAAoABcAAAADAAYAAAAoABgAAAADAAcAAAApABcAAAAEAAYAAAApABgAAAAEAAcAAAAqABcAAAAFAAYAAAAqABgAAAAFAAcAAAArABcAAAAGAAYAAAArABgAAAAGAAcAAAAsABcAAAAHAAYAAAAsABgAAAAHAAcAAAArABEAAAAGAAAAAAArABIAAAAGAAEAAAArABMAAAAGAAIAAAArABQAAAAGAAMAAAArABUAAAAGAAQAAAArABYAAAAGAAUAAAAsABEAAAAHAAAAAAAsABIAAAAHAAEAAAAsABMAAAAHAAIAAAAsABQAAAAHAAMAAAAsABUAAAAHAAQAAAAsABYAAAAHAAUAAAArAAkAAAAGAAAAAAArAAoAAAAGAAEAAAArAAsAAAAGAAIAAAArAAwAAAAGAAMAAAArAA0AAAAGAAQAAAArAA4AAAAGAAUAAAArAA8AAAAGAAYAAAArABAAAAAGAAcAAAAsAAkAAAAHAAAAAAAsAAoAAAAHAAEAAAAsAAsAAAAHAAIAAAAsAAwAAAAHAAMAAAAsAA0AAAAHAAQAAAAsAA4AAAAHAAUAAAAsAA8AAAAHAAYAAAAsABAAAAAHAAcAAAArAAMAAAAGAAIAAAArAAQAAAAGAAMAAAArAAUAAAAGAAQAAAArAAYAAAAGAAUAAAArAAcAAAAGAAYAAAArAAgAAAAGAAcAAAAsAAMAAAAHAAIAAAAsAAQAAAAHAAMAAAAsAAUAAAAHAAQAAAAsAAYAAAAHAAUAAAAsAAcAAAAHAAYAAAAsAAgAAAAHAAcAAAArAPv/AAAGAAAAAAArAPz/AAAGAAEAAAArAP3/AAAGAAIAAAArAP7/AAAGAAMAAAAsAPv/AAAHAAAAAAAsAPz/AAAHAAEAAAAsAP3/AAAHAAIAAAAsAP7/AAAHAAMAAAAsAPf/AAAHAAQAAAAsAPj/AAAHAAUAAAAsAPn/AAAHAAYAAAAsAPr/AAAHAAcAAAArAO//AAAGAAQAAAArAPD/AAAGAAUAAAArAPH/AAAGAAYAAAArAPL/AAAGAAcAAAAsAOv/AAAHAAAAAAAsAOz/AAAHAAEAAAAsAO3/AAAHAAIAAAAsAO7/AAAHAAMAAAAsAO//AAAHAAQAAAAsAPD/AAAHAAUAAAAsAPH/AAAHAAYAAAAsAPL/AAAHAAcAAAArAOj/AAAGAAAAAAArAOn/AAAGAAEAAAArAOr/AAAGAAcAAAAsAOj/AAAHAAAAAAAsAOn/AAAHAAEAAAAsAOr/AAAHAAcAAADf/+j/AAACAAAAAADf/+n/AAACAAEAAADg/+j/AAADAAAAAADg/+n/AAADAAEAAADh/+j/AAAEAAAAAADh/+n/AAAEAAEAAADi/+j/AAAFAAAAAADi/+n/AAAFAAEAAADj/+j/AAAGAAAAAADj/+n/AAAGAAEAAADk/+j/AAAHAAAAAADk/+n/AAAHAAEAAADl/+j/AAAAAAAAAADl/+n/AAAAAAEAAADm/+j/AAABAAAAAADm/+n/AAABAAEAAADn/+j/AAACAAAAAADn/+n/AAACAAEAAADo/+j/AAADAAAAAADo/+n/AAADAAEAAADp/+j/AAAEAAAAAADp/+n/AAAEAAEAAADq/+j/AAAFAAAAAADq/+n/AAAFAAEAAADr/+j/AAAGAAAAAADr/+n/AAAGAAEAAADs/+j/AAAHAAAAAADs/+n/AAAHAAEAAADt/+j/AAAAAAAAAADt/+n/AAAAAAEAAADu/+j/AAABAAAAAADu/+n/AAABAAEAAADv/+j/AAACAAAAAADv/+n/AAACAAEAAAAEAOj/AAAHAAAAAAAEAOn/AAAHAAEAAAAFAOj/AAAAAAAAAAAFAOn/AAAAAAEAAAAGAOj/AAABAAAAAAAGAOn/AAABAAEAAAAHAOj/AAACAAAAAAAHAOn/AAACAAEAAAAIAOj/AAADAAAAAAAIAOn/AAADAAEAAAAJAOj/AAAEAAAAAAAJAOn/AAAEAAEAAAAKAOj/AAAFAAAAAAAKAOn/AAAFAAEAAAALAOj/AAAGAAAAAAALAOn/AAAGAAEAAAAMAOj/AAAHAAAAAAAMAOn/AAAHAAEAAAANAOj/AAAAAAAAAAANAOn/AAAAAAEAAAAOAOj/AAABAAAAAAAOAOn/AAABAAEAAAAPAOj/AAACAAAAAAAPAOn/AAACAAEAAAAQAOj/AAADAAAAAAAQAOn/AAADAAEAAAARAOj/AAAEAAAAAAARAOn/AAAEAAEAAAASAOj/AAAFAAAAAAASAOn/AAAFAAEAAAATAOj/AAAGAAAAAAATAOn/AAAGAAEAAAAUAOj/AAAHAAAAAAAUAOn/AAAHAAEAAAAVAOj/AAAAAAAAAAAVAOn/AAAAAAEAAAAWAOj/AAABAAAAAAAWAOn/AAABAAEAAAAXAOj/AAACAAAAAAAXAOn/AAACAAEAAAAYAOj/AAADAAAAAAAYAOn/AAADAAEAAAAZAOj/AAAEAAAAAAAZAOn/AAAEAAEAAAAaAOj/AAAFAAAAAAAaAOn/AAAFAAEAAAAbAOj/AAAGAAAAAAAbAOn/AAAGAAEAAAAcAOj/AAAHAAAAAAAcAOn/AAAHAAEAAAAdAOj/AAAAAAAAAAAdAOn/AAAAAAEAAAAeAOj/AAABAAAAAAAeAOn/AAABAAEAAAAfAOj/AAACAAAAAAAfAOn/AAACAAEAAAAgAOj/AAADAAAAAAAgAOn/AAADAAEAAAAhAOj/AAAEAAAAAAAhAOn/AAAEAAEAAAAiAOj/AAAFAAAAAAAiAOn/AAAFAAEAAAAjAOj/AAAGAAAAAAAjAOn/AAAGAAEAAAAkAOj/AAAHAAAAAAAkAOn/AAAHAAEAAAAlAOj/AAAAAAAAAAAlAOn/AAAAAAEAAAAmAOj/AAABAAAAAAAmAOn/AAABAAEAAAAnAOj/AAACAAAAAAAnAOn/AAACAAEAAAAoAOj/AAADAAAAAAAoAOn/AAADAAEAAAApAOj/AAAEAAAAAAApAOn/AAAEAAEAAAAqAOj/AAAFAAAAAAAqAOn/AAAFAAEAAAA=")
 tile_set = SubResource("TileSet_i4mhp")
 
@@ -249,14 +255,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="attackAnimatedSprite" type="AnimatedSprite2D" parent="player" unique_id=559095174]
-visible = false
 z_index = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_i4mhp")
 
 [node name="Area2D" type="Area2D" parent="player/attackAnimatedSprite" unique_id=655185372]
+angular_damp_space_override = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="player/attackAnimatedSprite/Area2D" unique_id=45689689]
+position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_v3uh2")
 
 [node name="iFrameTimer" type="Timer" parent="player" unique_id=427656347]
@@ -284,7 +291,7 @@ one_shot = true
 script = ExtResource("10_gjqqo")
 
 [node name="enemyPlaceholder" type="CharacterBody2D" parent="." unique_id=1268814939 groups=["enemy"]]
-position = Vector2(339, -11)
+position = Vector2(329, -2)
 script = ExtResource("11_8gpqy")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemyPlaceholder" unique_id=1675032376]
@@ -338,28 +345,30 @@ vertical_alignment = 1
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_2yo7o")
 
-[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=762081567]
-position = Vector2(-326, 16)
+[node name="dialoguePlaceholder" type="CharacterBody2D" parent="." unique_id=762081567]
+visible = false
+position = Vector2(-918, 31)
 script = ExtResource("13_8gpqy")
 
-[node name="playerCollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1170932855]
+[node name="playerCollisionShape2D" type="CollisionShape2D" parent="dialoguePlaceholder" unique_id=1170932855]
 shape = SubResource("RectangleShape2D_i4mhp")
 
-[node name="playerSprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=307584336]
+[node name="playerSprite2D" type="Sprite2D" parent="dialoguePlaceholder" unique_id=307584336]
 self_modulate = Color(1, 1, 0, 1)
 texture = ExtResource("1_uvgo4")
 
-[node name="dialogueComponent" type="Node" parent="CharacterBody2D" unique_id=1236474799]
+[node name="dialogueComponent" type="Node" parent="dialoguePlaceholder" unique_id=1236474799]
 process_mode = 3
 script = ExtResource("13_gjqqo")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D/dialogueComponent" unique_id=1598960808]
+[node name="CanvasLayer" type="CanvasLayer" parent="dialoguePlaceholder/dialogueComponent" unique_id=1598960808]
 
-[node name="dialogue_control_node" parent="CharacterBody2D/dialogueComponent/CanvasLayer" unique_id=508423735 instance=ExtResource("15_f5ust")]
+[node name="dialogue_control_node" parent="dialoguePlaceholder/dialogueComponent/CanvasLayer" unique_id=508423735 instance=ExtResource("15_f5ust")]
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
 
-[node name="dialogue_text" type="Label" parent="CharacterBody2D/dialogueComponent/CanvasLayer/dialogue_control_node" unique_id=1859024197]
+[node name="dialogue_text" type="Label" parent="dialoguePlaceholder/dialogueComponent/CanvasLayer/dialogue_control_node" unique_id=1859024197]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -375,24 +384,653 @@ grow_vertical = 0
 theme_override_fonts/font = ExtResource("7_2a0ou")
 theme_override_font_sizes/font_size = 50
 text = "aaaaaaaa"
+metadata/_edit_use_anchors_ = true
 
-[node name="dialogueTimer" type="Timer" parent="CharacterBody2D/dialogueComponent" unique_id=780934274]
+[node name="dialogueTimer" type="Timer" parent="dialoguePlaceholder/dialogueComponent" unique_id=780934274]
 wait_time = 0.75
 one_shot = true
 ignore_time_scale = true
 
-[node name="talkTimer" type="Timer" parent="CharacterBody2D/dialogueComponent" unique_id=407044565]
+[node name="talkTimer" type="Timer" parent="dialoguePlaceholder/dialogueComponent" unique_id=407044565]
 one_shot = true
 ignore_time_scale = true
 
-[node name="dialogueArea2D" type="Area2D" parent="CharacterBody2D" unique_id=623205652]
+[node name="dialogueArea2D" type="Area2D" parent="dialoguePlaceholder" unique_id=623205652]
 script = ExtResource("15_k0jg8")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/dialogueArea2D" unique_id=298587775]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dialoguePlaceholder/dialogueArea2D" unique_id=298587775]
 position = Vector2(-1, -6)
 shape = SubResource("RectangleShape2D_tqbyt")
+
+[node name="TutorialTommy" type="CharacterBody2D" parent="." unique_id=1297939537 groups=["enemy"]]
+position = Vector2(21, -394)
+script = ExtResource("17_jewfq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTommy" unique_id=418032386]
+shape = SubResource("RectangleShape2D_i4mhp")
+
+[node name="Sprite2D" type="Sprite2D" parent="TutorialTommy" unique_id=1963670704]
+self_modulate = Color(1, 1, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="dialogueArea2D" type="Area2D" parent="TutorialTommy" unique_id=940569110]
+script = ExtResource("15_k0jg8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTommy/dialogueArea2D" unique_id=273928655]
+position = Vector2(-1, -6)
+shape = SubResource("RectangleShape2D_tqbyt")
+
+[node name="dialogueComponent" type="Node" parent="TutorialTommy" unique_id=780157207]
+process_mode = 3
+script = ExtResource("13_gjqqo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="TutorialTommy/dialogueComponent" unique_id=2112299911]
+
+[node name="dialogue_control_node" parent="TutorialTommy/dialogueComponent/CanvasLayer" unique_id=1210315116 instance=ExtResource("15_f5ust")]
+modulate = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="dialogue_text" type="Label" parent="TutorialTommy/dialogueComponent/CanvasLayer/dialogue_control_node" unique_id=2085392642]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -547.0
+offset_top = -155.0
+offset_right = 549.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 50
+text = "aaaaaaaa"
+metadata/_edit_use_anchors_ = true
+
+[node name="dialogueTimer" type="Timer" parent="TutorialTommy/dialogueComponent" unique_id=11704834]
+wait_time = 0.75
+one_shot = true
+ignore_time_scale = true
+
+[node name="talkTimer" type="Timer" parent="TutorialTommy/dialogueComponent" unique_id=1689468709]
+one_shot = true
+ignore_time_scale = true
+
+[node name="healthComponent" type="Node" parent="TutorialTommy" unique_id=675924505 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("../../enemyPlaceholder")
+sprite = NodePath("../../enemyPlaceholder/Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="TutorialTommy" unique_id=2102054767]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="TutorialTommy/enemyHealthbar" unique_id=388558874]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="TutorialTommy" unique_id=1876179649]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="TutorialTommy/hitboxArea" unique_id=1530233460]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="GeneralGin" type="CharacterBody2D" parent="." unique_id=379857189 groups=["enemy"]]
+position = Vector2(11, 35)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GeneralGin" unique_id=68831524]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="GeneralGin" unique_id=856822911]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="GeneralGin" unique_id=564415484 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="GeneralGin" unique_id=175599508]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="GeneralGin/enemyHealthbar" unique_id=1632688744]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="GeneralGin" unique_id=2068634191]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="GeneralGin/hitboxArea" unique_id=1296645055]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="AltitudeAnte" type="CharacterBody2D" parent="." unique_id=874334442 groups=["enemy"]]
+position = Vector2(-459, -430)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AltitudeAnte" unique_id=1547774127]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="AltitudeAnte" unique_id=1580124457]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="AltitudeAnte" unique_id=353205884 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="AltitudeAnte" unique_id=955375208]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="AltitudeAnte/enemyHealthbar" unique_id=1468661248]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="AltitudeAnte" unique_id=2069462489]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="AltitudeAnte/hitboxArea" unique_id=1770603813]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="VersusVenus" type="CharacterBody2D" parent="." unique_id=311829167 groups=["enemy"]]
+position = Vector2(447, -426)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="VersusVenus" unique_id=1162584910]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="VersusVenus" unique_id=955011517]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="VersusVenus" unique_id=1761272228 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="VersusVenus" unique_id=1252881907]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="VersusVenus/enemyHealthbar" unique_id=1552076994]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="VersusVenus" unique_id=561685288]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="VersusVenus/hitboxArea" unique_id=1657653920]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="PoisonPluto" type="CharacterBody2D" parent="." unique_id=547927685 groups=["enemy"]]
+position = Vector2(-258, -350)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonPluto" unique_id=264488050]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="PoisonPluto" unique_id=1493431403]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="PoisonPluto" unique_id=1765015812 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="PoisonPluto" unique_id=51533528]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="PoisonPluto/enemyHealthbar" unique_id=1872547573]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="PoisonPluto" unique_id=934819762]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="PoisonPluto/hitboxArea" unique_id=1479516583]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="RobotROB" type="CharacterBody2D" parent="." unique_id=865419719 groups=["enemy"]]
+position = Vector2(-270, -515)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RobotROB" unique_id=1217914150]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="RobotROB" unique_id=1121669688]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="RobotROB" unique_id=1429072097 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="RobotROB" unique_id=655191020]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="RobotROB/enemyHealthbar" unique_id=737145109]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="RobotROB" unique_id=450163162]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="RobotROB/hitboxArea" unique_id=16572906]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="DaintyDaisy" type="CharacterBody2D" parent="." unique_id=1533822663 groups=["enemy"]]
+position = Vector2(-452, -249)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DaintyDaisy" unique_id=1783396407]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="DaintyDaisy" unique_id=93747400]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="DaintyDaisy" unique_id=1983877615 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="DaintyDaisy" unique_id=249108696]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="DaintyDaisy/enemyHealthbar" unique_id=1306355236]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="DaintyDaisy" unique_id=313925725]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="DaintyDaisy/hitboxArea" unique_id=88523958]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="CavalierCandy" type="CharacterBody2D" parent="." unique_id=282580885 groups=["enemy"]]
+position = Vector2(447, -252)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CavalierCandy" unique_id=532983804]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="CavalierCandy" unique_id=1744407880]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="CavalierCandy" unique_id=1598245346 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="CavalierCandy" unique_id=237392936]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="CavalierCandy/enemyHealthbar" unique_id=622777178]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="CavalierCandy" unique_id=1486515050]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="CavalierCandy/hitboxArea" unique_id=1978062244]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="BlobbyBlobfish" type="CharacterBody2D" parent="." unique_id=1821295159 groups=["enemy"]]
+position = Vector2(267, -507)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlobbyBlobfish" unique_id=56746004]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="BlobbyBlobfish" unique_id=897440039]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="BlobbyBlobfish" unique_id=64181427 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="BlobbyBlobfish" unique_id=815924310]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="BlobbyBlobfish/enemyHealthbar" unique_id=1341443531]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="BlobbyBlobfish" unique_id=440792092]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="BlobbyBlobfish/hitboxArea" unique_id=495837559]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="INGRID" type="CharacterBody2D" parent="." unique_id=66121471 groups=["enemy"]]
+position = Vector2(266, -285)
+script = ExtResource("11_8gpqy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="INGRID" unique_id=1808005031]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_ithb8")
+
+[node name="Sprite2D" type="Sprite2D" parent="INGRID" unique_id=358732967]
+self_modulate = Color(1, 0, 0, 1)
+texture = ExtResource("1_uvgo4")
+
+[node name="healthComponent" type="Node" parent="INGRID" unique_id=42149685 node_paths=PackedStringArray("body", "sprite")]
+script = ExtResource("10_gjqqo")
+body = NodePath("..")
+sprite = NodePath("../Sprite2D")
+
+[node name="enemyHealthbar" type="TextureProgressBar" parent="INGRID" unique_id=723917354]
+anchors_preset = -1
+anchor_top = -0.13000001
+anchor_bottom = -0.13000001
+offset_left = -64.0
+offset_top = -99.0
+offset_right = 64.0
+offset_bottom = -67.0
+nine_patch_stretch = true
+texture_under = ExtResource("6_vm1d6")
+texture_over = ExtResource("7_ijh5i")
+texture_progress = ExtResource("8_fnyre")
+script = ExtResource("6_2a0ou")
+
+[node name="healthbarLabel" type="Label" parent="INGRID/enemyHealthbar" unique_id=1056417288]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="hitboxArea" type="Area2D" parent="INGRID" unique_id=2145057564]
+
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="INGRID/hitboxArea" unique_id=486079863]
+position = Vector2(1, 0)
+shape = SubResource("RectangleShape2D_2yo7o")
+
+[node name="flashScreen" type="ColorRect" parent="." unique_id=1052181843]
+process_mode = 3
+visible = false
+z_index = 16
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1043.0
+offset_top = -1339.0
+offset_right = 957.0
+offset_bottom = 661.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("19_odyh0")
 
 [connection signal="value_changed" from="player/playerHealthbar" to="player/playerHealthbar" method="_on_value_changed"]
 [connection signal="value_changed" from="enemyPlaceholder/enemyHealthbar" to="enemyPlaceholder/enemyHealthbar" method="_on_value_changed"]
 [connection signal="body_entered" from="enemyPlaceholder/hitboxArea" to="enemyPlaceholder" method="_on_hitbox_area_body_entered"]
-[connection signal="dialogue_start" from="CharacterBody2D/dialogueArea2D" to="CharacterBody2D" method="_on_dialogue_area_2d_dialogue_start"]
+[connection signal="dialogue_start" from="dialoguePlaceholder/dialogueArea2D" to="dialoguePlaceholder" method="_on_dialogue_area_2d_dialogue_start"]
+[connection signal="dialogue_start" from="TutorialTommy/dialogueArea2D" to="TutorialTommy" method="_on_dialogue_area_2d_dialogue_start"]
+[connection signal="summon" from="TutorialTommy/dialogueComponent" to="." method="_on_dialogue_component_summon"]
+[connection signal="value_changed" from="TutorialTommy/enemyHealthbar" to="TutorialTommy/enemyHealthbar" method="_on_value_changed"]
+[connection signal="value_changed" from="GeneralGin/enemyHealthbar" to="GeneralGin/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="GeneralGin/hitboxArea" to="GeneralGin" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="AltitudeAnte/enemyHealthbar" to="AltitudeAnte/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="AltitudeAnte/hitboxArea" to="AltitudeAnte" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="VersusVenus/enemyHealthbar" to="VersusVenus/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="VersusVenus/hitboxArea" to="VersusVenus" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="PoisonPluto/enemyHealthbar" to="PoisonPluto/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="PoisonPluto/hitboxArea" to="PoisonPluto" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="RobotROB/enemyHealthbar" to="RobotROB/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="RobotROB/hitboxArea" to="RobotROB" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="DaintyDaisy/enemyHealthbar" to="DaintyDaisy/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="DaintyDaisy/hitboxArea" to="DaintyDaisy" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="CavalierCandy/enemyHealthbar" to="CavalierCandy/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="CavalierCandy/hitboxArea" to="CavalierCandy" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="BlobbyBlobfish/enemyHealthbar" to="BlobbyBlobfish/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="BlobbyBlobfish/hitboxArea" to="BlobbyBlobfish" method="_on_hitbox_area_body_entered"]
+[connection signal="value_changed" from="INGRID/enemyHealthbar" to="INGRID/enemyHealthbar" method="_on_value_changed"]
+[connection signal="body_entered" from="INGRID/hitboxArea" to="INGRID" method="_on_hitbox_area_body_entered"]

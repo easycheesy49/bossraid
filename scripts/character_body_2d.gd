@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 @onready var dialogueComponent : DialogueComponent = $dialogueComponent
 
-const dialogue_sprite_path := "res://assets/icon.svg"
+#const dialogue_sprite_path := "res://assets/icon.svg"
 
 const dialogueLines : PackedStringArray = [
 	"This is a test line.",
@@ -17,7 +17,7 @@ func _ready() -> void:
 
 func pass_on_dialogue_component() -> void:
 	dialogueComponent.body = self
-	dialogueComponent.dialogue_sprite = load(dialogue_sprite_path)
+	#dialogueComponent.dialogue_sprite = load(dialogue_sprite_path)
 	pass
 
 

@@ -34,7 +34,7 @@ func parry() -> void:
 	
 	if currently_parrying == true: return
 	if not parry_cooldown.is_stopped(): return
-	print("parry")
+	#print("parry")
 	currently_parrying = true
 	
 	movementComponent.speed = player_speed / 2
@@ -49,7 +49,7 @@ func parry() -> void:
 
 func then_block() -> void:
 	currently_blocking = true
-	print("block")
+	#print("block")
 	block_damage_reduction = 0.4
 	healthComponent.damage_reduction = block_damage_reduction
 	#healthComponent.self_modulate = Color.SKY_BLUE
@@ -59,7 +59,7 @@ func unblock() -> void:
 	if currently_parrying != true: return
 	
 	if currently_blocking == true:
-		print("dodge")
+		#print("dodge")
 		currently_unblocking = true
 		healthComponent.self_modulate = Color.WHITE
 		sprite.self_modulate = Color.WHITE
@@ -86,14 +86,20 @@ func attack() -> void:
 	attack_sprite.play("default")
 	attack_cooldown.start()
 	
-	for i in attack_hibox_area.get_overlapping_bodies():
-		#print(attack_hibox_area.get_overlapping_bodies())
-		if i.is_in_group("enemy"):
-			if i.find_child("healthComponent"):
-				var HC = i.find_child("healthComponent")
-				healthComponent.deal_damage(HC, attack_damage)
+	var already_hit_enemies := []
 	
-	await attack_sprite.animation_finished
+	while attack_sprite.is_playing():
+		for i in attack_hibox_area.get_overlapping_bodies():
+			#print(i)
+			#print(attack_hibox_area.get_overlapping_bodies())
+			if i.is_in_group("enemy") and not already_hit_enemies.has(i):
+				if i.find_child("healthComponent"):
+					already_hit_enemies.append(i)
+					var HC = i.find_child("healthComponent")
+					healthComponent.deal_damage(HC, attack_damage)
+		await get_tree().create_timer(0.1).timeout
+		#print("timeout")
+	
 	attack_sprite.visible = false
 	currently_attacking = false
 	pass

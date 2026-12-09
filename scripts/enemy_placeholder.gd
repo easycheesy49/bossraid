@@ -15,6 +15,7 @@ func readyHealthComponent() -> void:
 	healthComponent.body = self
 	healthComponent.max_health = max_health
 	healthComponent.sprite = sprite
+	healthComponent.self_modulate = sprite.self_modulate
 	healthComponent.healthbar = healthbar
 	print("initializing health for enemy")
 	healthComponent.initialize_health()
