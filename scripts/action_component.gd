@@ -1,6 +1,8 @@
 class_name ActionComponent
 extends Node
 
+var can_hurt : bool = false
+
 @export var body : CharacterBody2D
 @export var sprite : AnimatedSprite2D
 @export var movementComponent : MovementComponent
@@ -20,6 +22,9 @@ var currently_blocking : bool = false
 var currently_unblocking : bool = false
 
 var currently_attacking : bool = false
+
+func _ready() -> void:
+	SignalBus.summon_done.connect(attack_enable)
 
 func block(is_blocking : bool) -> void:
 	if is_blocking == true:
@@ -96,10 +101,14 @@ func attack() -> void:
 				if i.find_child("healthComponent"):
 					already_hit_enemies.append(i)
 					var HC = i.find_child("healthComponent")
-					healthComponent.deal_damage(HC, attack_damage)
+					if can_hurt == true:
+						healthComponent.deal_damage(HC, attack_damage)
 		await get_tree().create_timer(0.1).timeout
 		#print("timeout")
 	
 	attack_sprite.visible = false
 	currently_attacking = false
 	pass
+
+func attack_enable() -> void:
+	can_hurt = true

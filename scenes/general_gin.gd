@@ -12,7 +12,8 @@ func _physics_process(delta: float) -> void:
 		dash_attack()
 		can_dash = false
 		dashTimer.start()
-	move_and_slide()
+	if not dashTimer.is_stopped():
+		move_and_slide()
 
 func dash_attack() -> void:
 	for i in get_tree().get_nodes_in_group("player"):

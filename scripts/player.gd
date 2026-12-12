@@ -17,7 +17,7 @@ const SPEED = 400.0
 #const JUMP_VELOCITY = -400.0
 
 func _ready() -> void:
-	sprite.play()
+	#sprite.play()
 	readyMovementComponent()
 	readyActionComponent()
 	readyHealthComponent()
@@ -48,11 +48,13 @@ func _physics_process(delta: float) -> void:
 	#print(direction)
 	
 	if direction != Vector2.ZERO:
+		sprite.play()
 		movementComponent.direction = direction.normalized()
 		movementComponent.set_velocity()
 		if velocity:
 			move_and_slide()
 			return
+	else: sprite.pause()
 
 
 

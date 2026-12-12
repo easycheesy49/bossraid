@@ -6,7 +6,7 @@ extends CharacterBody2D
 @onready var healthbar : TextureProgressBar = $enemyHealthbar
 @onready var hitboxArea : Area2D = $hitboxArea
 
-const max_health : float = 100.0
+const max_health : float = 150.0
 
 func _ready() -> void:
 	SignalBus.summon_done.connect(play_animation)
@@ -29,5 +29,5 @@ func _process(delta: float) -> void:
 				healthComponent.deal_damage(body.find_child("healthComponent"), 5)
 
 func play_animation() -> void:
-	if sprite.animation:
+	if not sprite.animation.is_empty():
 		sprite.play()

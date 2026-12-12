@@ -15,7 +15,7 @@ var speechDone : bool = false
 #const dialogue_sprite_path := "res://assets/icon.svg"
 
 const dialogueLines : PackedStringArray = [
-	#"/summon",
+	"/summon",
 	"Welcome to the Tutorial, player.",
 	"I suppose you're playing...",
 	"...to slay the Eleven Demon Lords...",
@@ -32,14 +32,18 @@ const dialogueLines : PackedStringArray = [
 	"...have your fun...",
 	"...and beat this game.",
 	"But this isn't a game to us.",
-	"Not that you'd understand, player.",
+	"You thought we were going to let you...",
+	"...survive the tutorial?",
 	"...",
-	"...prepare to die.",
+	"No. Prepare to die.",
 	"/summon"
 ]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	healthbar.visible = false
+	hitboxArea.process_mode = Node.PROCESS_MODE_DISABLED
+	
 	sprite.play()
 	SignalBus.summon_done.connect(summon_done)
 	pass_on_dialogue_component()
@@ -77,6 +81,8 @@ func _on_dialogue_area_2d_dialogue_start() -> void:
 		pass # Replace with function body.
 
 func summon_done() -> void:
+	healthbar.visible = true
 	speechDone = true
+	hitboxArea.process_mode = Node.PROCESS_MODE_INHERIT
 	hitboxArea.monitoring = true
 	pass
