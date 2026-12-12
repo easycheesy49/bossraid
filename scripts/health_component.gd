@@ -2,7 +2,7 @@ class_name HealthComponent
 extends Node
 
 @export var body : CharacterBody2D
-@export var sprite : Sprite2D
+@export var sprite : AnimatedSprite2D
 @export var self_modulate : Color
 @export var healthbar : TextureProgressBar
 @export var damage_reduction : float = 1.0

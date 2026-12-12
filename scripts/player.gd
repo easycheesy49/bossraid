@@ -4,7 +4,7 @@ extends CharacterBody2D
 @onready var actionComponent : ActionComponent = $actionComponent
 @onready var healthComponent : HealthComponent = $healthComponent
 
-@onready var sprite : Sprite2D = $playerSprite2D
+@onready var sprite : AnimatedSprite2D = $playerSprite2D
 @onready var healthbar : TextureProgressBar = $playerHealthbar
 @onready var iFrameTimer : Timer = $iFrameTimer
 @onready var attack_sprite : AnimatedSprite2D = $attackAnimatedSprite
@@ -17,6 +17,7 @@ const SPEED = 400.0
 #const JUMP_VELOCITY = -400.0
 
 func _ready() -> void:
+	sprite.play()
 	readyMovementComponent()
 	readyActionComponent()
 	readyHealthComponent()

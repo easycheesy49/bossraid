@@ -4,7 +4,7 @@ extends CharacterBody2D
 
 @onready var healthComponent : HealthComponent = $healthComponent
 
-@onready var sprite : Sprite2D = $Sprite2D
+@onready var sprite : AnimatedSprite2D = $Sprite2D
 @onready var healthbar : TextureProgressBar = $enemyHealthbar
 @onready var hitboxArea : Area2D = $hitboxArea
 
@@ -15,7 +15,7 @@ var speechDone : bool = false
 #const dialogue_sprite_path := "res://assets/icon.svg"
 
 const dialogueLines : PackedStringArray = [
-	"/summon",
+	#"/summon",
 	"Welcome to the Tutorial, player.",
 	"I suppose you're playing...",
 	"...to slay the Eleven Demon Lords...",
@@ -40,17 +40,20 @@ const dialogueLines : PackedStringArray = [
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	sprite.play()
+	SignalBus.summon_done.connect(summon_done)
 	pass_on_dialogue_component()
 	readyHealthComponent()
 	pass # Replace with function body.
 
 
 func _process(delta: float) -> void:
-	var bodies_in_hitbox = hitboxArea.get_overlapping_bodies()
-	for body in bodies_in_hitbox:
-		if body.is_in_group("player"):
-			if body.find_child("healthComponent"):
-				healthComponent.deal_damage(body.find_child("healthComponent"), 5)
+	if hitboxArea.monitoring == true:
+		var bodies_in_hitbox = hitboxArea.get_overlapping_bodies()
+		for body in bodies_in_hitbox:
+			if body.is_in_group("player"):
+				if body.find_child("healthComponent"):
+					healthComponent.deal_damage(body.find_child("healthComponent"), 5)
 
 
 func pass_on_dialogue_component() -> void:
@@ -68,6 +71,12 @@ func readyHealthComponent() -> void:
 	healthComponent.initialize_health()
 
 func _on_dialogue_area_2d_dialogue_start() -> void:
-	dialogueComponent.start_dialogue(dialogueLines)
-	print("done")
-	pass # Replace with function body.
+	if speechDone != true:
+		dialogueComponent.start_dialogue(dialogueLines)
+		print("done")
+		pass # Replace with function body.
+
+func summon_done() -> void:
+	speechDone = true
+	hitboxArea.monitoring = true
+	pass

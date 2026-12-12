@@ -2,7 +2,7 @@ class_name ActionComponent
 extends Node
 
 @export var body : CharacterBody2D
-@export var sprite : Sprite2D
+@export var sprite : AnimatedSprite2D
 @export var movementComponent : MovementComponent
 @export var player_speed : float
 @export var healthComponent : HealthComponent
@@ -79,8 +79,8 @@ func attack() -> void:
 	
 	currently_attacking = true
 	
-	var mouse_position = body.get_local_mouse_position()
-	attack_sprite.global_position = body.global_position + mouse_position.normalized() * 100
+	var mouse_position = body.get_global_mouse_position()
+	attack_sprite.global_position = body.global_position + body.get_local_mouse_position().normalized() * 100
 	attack_sprite.look_at(mouse_position)
 	attack_sprite.visible = true
 	attack_sprite.play("default")

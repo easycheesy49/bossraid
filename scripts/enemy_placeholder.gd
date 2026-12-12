@@ -2,13 +2,14 @@ extends CharacterBody2D
 
 @onready var healthComponent : HealthComponent = $healthComponent
 
-@onready var sprite : Sprite2D = $Sprite2D
+@onready var sprite : AnimatedSprite2D = $Sprite2D
 @onready var healthbar : TextureProgressBar = $enemyHealthbar
 @onready var hitboxArea : Area2D = $hitboxArea
 
 const max_health : float = 100.0
 
 func _ready() -> void:
+	SignalBus.summon_done.connect(play_animation)
 	readyHealthComponent()
 
 func readyHealthComponent() -> void:
@@ -26,3 +27,7 @@ func _process(delta: float) -> void:
 		if body.is_in_group("player"):
 			if body.find_child("healthComponent"):
 				healthComponent.deal_damage(body.find_child("healthComponent"), 5)
+
+func play_animation() -> void:
+	if sprite.animation:
+		sprite.play()
