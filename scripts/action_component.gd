@@ -47,7 +47,7 @@ func parry() -> void:
 	healthComponent.damage_reduction = block_damage_reduction
 	#healthComponent.self_modulate = Color.YELLOW
 	sprite.self_modulate = Color.BLUE
-	await get_tree().create_timer(10.0/60.0).timeout
+	await get_tree().create_timer(20.0/60.0).timeout
 	if currently_unblocking != true:
 		then_block()
 	pass

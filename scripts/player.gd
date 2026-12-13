@@ -10,7 +10,7 @@ extends CharacterBody2D
 @onready var attack_sprite : AnimatedSprite2D = $attackAnimatedSprite
 @onready var attack_sprite_area : Area2D = $attackAnimatedSprite/Area2D
 
-const attack_damage : float = 5.0
+const attack_damage : float = 999.0
 const block_damage_reduction : float = 0.5
 const max_health : float = 100.0
 const SPEED = 400.0
@@ -39,19 +39,24 @@ func _physics_process(delta: float) -> void:
 			
 			if Input.is_action_just_pressed("talk"):
 				SignalBus.start_dialogue.emit()
+			
+			if Input.is_action_just_pressed("ui_right"):
+				sprite.flip_h = false
+			elif Input.is_action_just_pressed("ui_left"):
+				sprite.flip_h = true
 		else:
 			actionComponent.block(false)
 	
 	
 	
 	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	#print(direction)
-	
+	#print(direction)	
 	if direction != Vector2.ZERO:
 		sprite.play()
 		movementComponent.direction = direction.normalized()
 		movementComponent.set_velocity()
 		if velocity:
+
 			move_and_slide()
 			return
 	else: sprite.pause()
@@ -80,5 +85,6 @@ func readyHealthComponent() -> void:
 	healthComponent.self_modulate = Color.WHITE
 	healthComponent.healthbar = healthbar
 	healthComponent.iFrameTimer = iFrameTimer
+	
 	
 	healthComponent.initialize_health()

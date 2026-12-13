@@ -13,28 +13,34 @@
 [ext_resource type="Script" uid="uid://bskt6mle4s0os" path="res://scripts/health_component.gd" id="10_gjqqo"]
 [ext_resource type="Texture2D" uid="uid://by0lx66mvi0n5" path="res://assets/attack_spritesheet.png" id="11_2a0ou"]
 [ext_resource type="Script" uid="uid://b7xudfrqfki51" path="res://scripts/enemy_placeholder.gd" id="11_8gpqy"]
-[ext_resource type="Script" uid="uid://b6t2fakm0nltf" path="res://scripts/character_body_2d.gd" id="13_8gpqy"]
 [ext_resource type="Script" uid="uid://cylbglslijtud" path="res://scripts/dialogue_component.gd" id="13_gjqqo"]
 [ext_resource type="PackedScene" uid="uid://bcwvmi0thd834" path="res://scenes/dialogue_control_node.tscn" id="15_f5ust"]
 [ext_resource type="Script" uid="uid://k4fpcl6laeoi" path="res://scripts/dialogue_area_2d.gd" id="15_k0jg8"]
-[ext_resource type="Script" uid="uid://b47oeyutdb8xl" path="res://scripts/tutorial_tommy.gd" id="17_jewfq"]
+[ext_resource type="Script" uid="uid://dh6eq85djm51b" path="res://scripts/tutorial_tommy_extension.gd" id="18_ny240"]
 [ext_resource type="Script" uid="uid://cspheombvpeyl" path="res://scripts/flash_screen.gd" id="19_odyh0"]
 [ext_resource type="Texture2D" uid="uid://c6m0hqp132txu" path="res://assets/tutorial_tommy.png" id="19_pxjje"]
-[ext_resource type="Script" uid="uid://be3kjgnvxsry4" path="res://scenes/general_gin.gd" id="19_xb5po"]
+[ext_resource type="Script" uid="uid://be3kjgnvxsry4" path="res://scripts/general_gin.gd" id="19_xb5po"]
 [ext_resource type="Texture2D" uid="uid://dmqchuq13dxqo" path="res://assets/tilesheet.png" id="20_1v2iw"]
 [ext_resource type="Texture2D" uid="uid://ddg5bynm1bhsg" path="res://assets/general_gin.png" id="20_3ngi2"]
+[ext_resource type="Script" uid="uid://bcy83ycun4vdu" path="res://scripts/timescale_timer.gd" id="20_758pq"]
+[ext_resource type="Texture2D" uid="uid://54a32jm26e7p" path="res://assets/crank_under.png" id="20_x5yc5"]
 [ext_resource type="Texture2D" uid="uid://b50jspceta1uc" path="res://assets/poison_pluto.png" id="21_17nym"]
+[ext_resource type="Texture2D" uid="uid://7igcxodfnnv6" path="res://assets/crank_progress.png" id="21_758pq"]
 [ext_resource type="Texture2D" uid="uid://gkf8cdb7fe2p" path="res://assets/altitude_ante.png" id="22_f4gf8"]
+[ext_resource type="Script" uid="uid://vccnx7yhaxx4" path="res://scripts/altitude_ante.gd" id="22_m1e3k"]
+[ext_resource type="Texture2D" uid="uid://bghmmlcqdectm" path="res://assets/warning.png" id="23_els08"]
 [ext_resource type="Texture2D" uid="uid://cfxu1qf063qmf" path="res://assets/versus_venus.png" id="23_ikl7q"]
-[ext_resource type="Texture2D" uid="uid://blsijnk3g6t4d" path="res://assets/robot_rob.png" id="25_3fngk"]
-[ext_resource type="Texture2D" uid="uid://dpc7nraqc5tvk" path="res://assets/dainty_daisy.png" id="26_rlge8"]
-[ext_resource type="Texture2D" uid="uid://lt16xqlv5m7b" path="res://assets/candy_cavalier.png" id="27_5pxqk"]
-[ext_resource type="Texture2D" uid="uid://ct6vju22jiua7" path="res://assets/blobby_blobfish.png" id="27_45c8i"]
-[ext_resource type="Script" uid="uid://buvppj51rdwen" path="res://scenes/cavalier_candy.gd" id="27_cel00"]
-[ext_resource type="Texture2D" uid="uid://bs1bp7pqfe0xw" path="res://assets/INGRID.png" id="28_qf28k"]
+[ext_resource type="Texture2D" uid="uid://66nfc2s0vk5g" path="res://assets/ice_boom.png" id="24_m1e3k"]
+[ext_resource type="Script" uid="uid://dw86mta317wgy" path="res://scripts/warning.gd" id="25_ny240"]
+[ext_resource type="Script" uid="uid://buvppj51rdwen" path="res://scripts/cavalier_candy.gd" id="27_cel00"]
+[ext_resource type="Texture2D" uid="uid://c3uendg7w2hku" path="res://assets/candy_shot.png" id="29_6m5re"]
+[ext_resource type="Script" uid="uid://p3c6yndfd1q0" path="res://scripts/audio_stream_player.gd" id="35_els08"]
+[ext_resource type="AudioStream" uid="uid://0ctc2e1o0r3a" path="res://assets/sfx/[CALAMITY] Eulogy for the ego.wav" id="36_ny240"]
+[ext_resource type="Script" uid="uid://c6knp07g8hddx" path="res://scripts/music.gd" id="37_13mqc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4mhp"]
-size = Vector2(46, 78)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m1e3k"]
+radius = 21.91
+height = 93.11
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_els08"]
 atlas = ExtResource("3_pxjje")
@@ -115,8 +121,11 @@ size = Vector2(79, 110)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2yo7o"]
 size = Vector2(118, 148)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i4mhp"]
+size = Vector2(46, 78)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tqbyt"]
-size = Vector2(101, 40)
+size = Vector2(178, 158)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5pxqk"]
 atlas = ExtResource("19_pxjje")
@@ -235,8 +244,121 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b3o3e"]
 size = Vector2(112, 133)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fngk"]
-size = Vector2(96, 97)
+[sub_resource type="AtlasTexture" id="AtlasTexture_wu83u"]
+atlas = ExtResource("24_m1e3k")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2cbha"]
+atlas = ExtResource("24_m1e3k")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mjtwn"]
+atlas = ExtResource("24_m1e3k")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ithb8"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wu83u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2cbha")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mjtwn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_benyb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i4mhp"]
+radius = 335.14
+
+[sub_resource type="GDScript" id="GDScript_els08"]
+script/source = "extends \"res://scripts/enemy_placeholder.gd\"
+
+@onready var HC : HealthComponent = $healthComponent
+
+const SPEED = 100.0
+
+var lasering = false
+
+var line_origin : Vector2
+var line_target : Vector2
+var color : Color
+var width : float
+
+var direction : Vector2 = Vector2.ZERO
+var player : CharacterBody2D
+
+func _enter_tree() -> void:
+	if get_tree().get_first_node_in_group(\"player\"):
+		player = get_tree().get_first_node_in_group(\"player\") as CharacterBody2D
+
+func _physics_process(delta: float) -> void:
+	if player:
+		direction = global_position.direction_to(player.global_position)
+	if direction:
+		velocity = direction.normalized() * SPEED
+		move_and_slide()
+
+func lazer_shot() -> void:
+	if player:
+		lasering = true
+		var player_position = player.global_position
+		print(global_position)
+		line_origin = global_transform.origin.normalized()
+		line_target = player_position.normalized() * 3000
+		color = Color.YELLOW
+		width = 1.0
+		queue_redraw()
+		await get_tree().create_timer(1.0).timeout
+		color = Color.RED
+		width = 10.0
+		queue_redraw()
+		await get_tree().create_timer(1.0).timeout
+		color = Color.TRANSPARENT
+		queue_redraw()
+	pass
+
+func _draw() -> void:
+	if lasering == false: return
+	for i in range(-150, 300, 150):
+		draw_line(line_origin, line_target + Vector2(i, i) * 10, color, width)
+		if color == Color.RED:
+			raycast(line_target, i)
+				
+			
+
+func raycast(line_target : Vector2, i: int) -> void:
+	var raycast = RayCast2D.new()
+	add_child(raycast)
+	raycast.target_position = line_target + Vector2(i, i) * 10
+	
+	raycast.force_raycast_update()
+	var collider = raycast.get_collider()
+	print(collider)
+	if collider:
+		if collider.is_class(\"CharacterBody2D\"):
+			collider = collider as CharacterBody2D
+			if collider.is_in_group(\"player\"):
+				if collider.find_child(\"healthComponent\"):
+					var enemyHC : HealthComponent = collider.find_child(\"healthComponent\")
+					HC.deal_damage(enemyHC, 7.0)
+	await get_tree().create_timer(1.0).timeout
+	raycast.queue_free()
+
+func _on_laser_timer_timeout() -> void:
+	lazer_shot()
+	pass # Replace with function body.
+"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ny240"]
+radius = 0.01
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_b3o3e"]
 atlas = ExtResource("23_ikl7q")
@@ -274,65 +396,26 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_3fngk"]
-atlas = ExtResource("21_17nym")
-region = Rect2(0, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_rlge8"]
-atlas = ExtResource("21_17nym")
-region = Rect2(32, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_45c8i"]
-atlas = ExtResource("21_17nym")
-region = Rect2(64, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qf28k"]
-atlas = ExtResource("21_17nym")
-region = Rect2(96, 0, 32, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_3ngi2"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3fngk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_rlge8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_45c8i")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qf28k")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikl7q"]
-size = Vector2(108, 107)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rlge8"]
-size = Vector2(45, 106)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccafn"]
+size = Vector2(79, 110)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tvvl6"]
-atlas = ExtResource("25_3fngk")
+atlas = ExtResource("21_17nym")
 region = Rect2(0, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkiak"]
-atlas = ExtResource("25_3fngk")
+atlas = ExtResource("21_17nym")
 region = Rect2(32, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0s4dv"]
-atlas = ExtResource("25_3fngk")
+atlas = ExtResource("21_17nym")
 region = Rect2(64, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_em2v6"]
-atlas = ExtResource("25_3fngk")
+atlas = ExtResource("21_17nym")
 region = Rect2(96, 0, 32, 64)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_3fngk"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_cjauo"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -352,208 +435,74 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2qbk5"]
-size = Vector2(84, 111.5)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_45c8i"]
-size = Vector2(96, 135)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2qbk5"]
-atlas = ExtResource("26_rlge8")
-region = Rect2(0, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q0svq"]
-atlas = ExtResource("26_rlge8")
-region = Rect2(32, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_uj8rj"]
-atlas = ExtResource("26_rlge8")
-region = Rect2(64, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5g5ds"]
-atlas = ExtResource("26_rlge8")
-region = Rect2(96, 0, 32, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_rlge8"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_2qbk5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q0svq")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_uj8rj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5g5ds")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_qf28k"]
-size = Vector2(105, 130)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ccafn"]
-size = Vector2(79, 110)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_cjauo"]
-atlas = ExtResource("27_5pxqk")
-region = Rect2(0, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1luy0"]
-atlas = ExtResource("27_5pxqk")
-region = Rect2(32, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tbwyk"]
-atlas = ExtResource("27_5pxqk")
-region = Rect2(64, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b3tyn"]
-atlas = ExtResource("27_5pxqk")
-region = Rect2(96, 0, 32, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_cjauo"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_cjauo")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1luy0")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tbwyk")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_b3tyn")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5pxqk"]
 size = Vector2(105, 130)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cel00"]
-size = Vector2(96, 82.5)
+[sub_resource type="AtlasTexture" id="AtlasTexture_ws7qt"]
+atlas = ExtResource("29_6m5re")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_vlt4n"]
-atlas = ExtResource("27_45c8i")
-region = Rect2(0, 0, 32, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_650is"]
+atlas = ExtResource("29_6m5re")
+region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_eqg3n"]
-atlas = ExtResource("27_45c8i")
-region = Rect2(32, 0, 32, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qsg3"]
+atlas = ExtResource("29_6m5re")
+region = Rect2(64, 0, 32, 32)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ad8pw"]
-atlas = ExtResource("27_45c8i")
-region = Rect2(64, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_88pde"]
-atlas = ExtResource("27_45c8i")
-region = Rect2(96, 0, 32, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_45c8i"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_benyb"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vlt4n")
+"texture": SubResource("AtlasTexture_ws7qt")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_eqg3n")
+"texture": SubResource("AtlasTexture_650is")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ad8pw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_88pde")
+"texture": SubResource("AtlasTexture_5qsg3")
 }],
 "loop": 1,
 "name": &"default",
 "speed": 5.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ce5jt"]
-size = Vector2(105, 75)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6m5re"]
-size = Vector2(67, 80)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ce5jt"]
-atlas = ExtResource("28_qf28k")
-region = Rect2(0, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1t7bn"]
-atlas = ExtResource("28_qf28k")
-region = Rect2(32, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5fwc3"]
-atlas = ExtResource("28_qf28k")
-region = Rect2(64, 0, 32, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vew68"]
-atlas = ExtResource("28_qf28k")
-region = Rect2(96, 0, 32, 64)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_1t7bn"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ce5jt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_1t7bn")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5fwc3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_vew68")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 5.0
-}]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_55xop"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xb5po"]
 texture = ExtResource("20_1v2iw")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 1:0/0 = 0
-1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 2:0/0 = 0
-2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 3:0/0 = 0
-3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 0:1/0 = 0
-0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 1:1/0 = 0
 2:1/0 = 0
-2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 3:1/0 = 0
-3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 0:2/0 = 0
-0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 1:2/0 = 0
-1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 2:2/0 = 0
-2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 3:2/0 = 0
-3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 0:3/0 = 0
-0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-22.05307, -23.595242, 20.819332, -21.744635, 22.361504, 22.978374, -22.05307, 18.968727, -22.05307, -19.585592)
 1:3/0 = 0
-1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 2:3/0 = 0
-2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 3:3/0 = 0
-3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-25.514217, -33.191063, 25.965797, -33.642643, 27.320534, 25.965797, -25.965797, 25.965797)
 
 [sub_resource type="TileSet" id="TileSet_ithb8"]
 tile_size = Vector2i(32, 32)
@@ -564,11 +513,16 @@ sources/1 = SubResource("TileSetAtlasSource_xb5po")
 script = ExtResource("1_epu0f")
 
 [node name="player" type="CharacterBody2D" parent="." unique_id=317865886 groups=["player"]]
+z_index = 32
+collision_layer = 3
+collision_mask = 3
+floor_stop_on_slope = false
+safe_margin = 20.0
 script = ExtResource("1_3tx0e")
 
 [node name="playerCollisionShape2D" type="CollisionShape2D" parent="player" unique_id=757814617]
 position = Vector2(7, 41)
-shape = SubResource("RectangleShape2D_i4mhp")
+shape = SubResource("CapsuleShape2D_m1e3k")
 
 [node name="playerSprite2D" type="AnimatedSprite2D" parent="player" unique_id=520149451]
 scale = Vector2(3, 3)
@@ -630,7 +584,7 @@ one_shot = true
 [node name="movementComponent" type="Node" parent="player" unique_id=167166675]
 script = ExtResource("3_sikdj")
 
-[node name="actionComponent" type="Node" parent="player" unique_id=821563432]
+[node name="actionComponent" type="Node" parent="player" unique_id=821563432 groups=["dead"]]
 script = ExtResource("9_2a0ou")
 
 [node name="parryCD" type="Timer" parent="player/actionComponent" unique_id=1731720132]
@@ -645,8 +599,19 @@ one_shot = true
 wait_time = 0.2
 one_shot = true
 
-[node name="healthComponent" type="Node" parent="player" unique_id=1440902577]
+[node name="healthComponent" type="Node" parent="player" unique_id=1440902577 node_paths=PackedStringArray("game_over_rect", "cam")]
+process_mode = 3
 script = ExtResource("10_gjqqo")
+game_over_rect = NodePath("game_over_rect")
+cam = NodePath("../playerCamera2D")
+
+[node name="game_over_rect" type="ColorRect" parent="player/healthComponent" unique_id=198418849]
+self_modulate = Color(1, 1, 1, 0)
+offset_left = -1933.0
+offset_top = -1334.0
+offset_right = 2048.0
+offset_bottom = 1383.0
+color = Color(0, 0, 0, 1)
 
 [node name="enemyPlaceholder" type="CharacterBody2D" parent="." unique_id=1268814939 groups=["enemy"]]
 process_mode = 4
@@ -708,7 +673,6 @@ shape = SubResource("RectangleShape2D_2yo7o")
 process_mode = 4
 visible = false
 position = Vector2(-2397, -19)
-script = ExtResource("13_8gpqy")
 
 [node name="playerCollisionShape2D" type="CollisionShape2D" parent="dialoguePlaceholder" unique_id=1170932855]
 shape = SubResource("RectangleShape2D_i4mhp")
@@ -764,12 +728,13 @@ shape = SubResource("RectangleShape2D_tqbyt")
 [node name="TutorialTommy" type="CharacterBody2D" parent="." unique_id=1297939537 groups=["enemy"]]
 position = Vector2(-1, -436)
 collision_layer = 2
-script = ExtResource("17_jewfq")
+script = ExtResource("18_ny240")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTommy" unique_id=418032386]
 shape = SubResource("RectangleShape2D_i4mhp")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="TutorialTommy" unique_id=435332682]
+process_mode = 3
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_5nexc")
 frame = 1
@@ -779,7 +744,7 @@ frame_progress = 0.75552773
 script = ExtResource("15_k0jg8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="TutorialTommy/dialogueArea2D" unique_id=273928655]
-position = Vector2(0.5, 94)
+position = Vector2(4, 35)
 shape = SubResource("RectangleShape2D_tqbyt")
 
 [node name="dialogueComponent" type="Node" parent="TutorialTommy" unique_id=780157207]
@@ -818,11 +783,13 @@ ignore_time_scale = true
 one_shot = true
 ignore_time_scale = true
 
-[node name="healthComponent" type="Node" parent="TutorialTommy" unique_id=675924505 node_paths=PackedStringArray("body")]
+[node name="healthComponent" type="Node" parent="TutorialTommy" unique_id=675924505 node_paths=PackedStringArray("game_over_rect", "body")]
 script = ExtResource("10_gjqqo")
+game_over_rect = NodePath("../../player/healthComponent/game_over_rect")
 body = NodePath("../../enemyPlaceholder")
 
 [node name="enemyHealthbar" type="TextureProgressBar" parent="TutorialTommy" unique_id=2102054767]
+visible = false
 anchors_preset = -1
 anchor_top = -0.13000001
 anchor_bottom = -0.13000001
@@ -861,9 +828,46 @@ monitoring = false
 position = Vector2(1, 0)
 shape = SubResource("RectangleShape2D_2yo7o")
 
+[node name="timescaleTimer" type="Timer" parent="TutorialTommy" unique_id=1977231602]
+process_mode = 3
+wait_time = 10.0
+ignore_time_scale = true
+script = ExtResource("20_758pq")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="TutorialTommy/timescaleTimer" unique_id=297116773]
+visible = false
+anchors_preset = -1
+anchor_top = -0.40300003
+anchor_bottom = -0.40300003
+offset_left = -31.0
+offset_top = -173.75998
+offset_right = 9.0
+offset_bottom = -133.75998
+scale = Vector2(2, 2)
+rounded = true
+allow_greater = true
+fill_mode = 4
+texture_under = ExtResource("20_x5yc5")
+texture_progress = ExtResource("21_758pq")
+
+[node name="Label" type="Label" parent="TutorialTommy/timescaleTimer/TextureProgressBar" unique_id=309392713]
+layout_mode = 0
+offset_left = 3.5
+offset_top = 4.0
+offset_right = 27.5
+offset_bottom = 27.0
+theme_override_fonts/font = ExtResource("7_2a0ou")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="TutorialTommy/timescaleTimer/TextureProgressBar/Label" unique_id=1216116437]
+wait_time = 0.1
+one_shot = true
+
 [node name="GeneralGin" type="CharacterBody2D" parent="." unique_id=379857189 groups=["enemy"]]
 position = Vector2(-621, -605)
 collision_layer = 2
+safe_margin = 3.0
 script = ExtResource("19_xb5po")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="GeneralGin" unique_id=68831524]
@@ -924,7 +928,7 @@ one_shot = true
 [node name="AltitudeAnte" type="CharacterBody2D" parent="." unique_id=874334442 groups=["enemy"]]
 position = Vector2(-620, -382)
 collision_layer = 2
-script = ExtResource("11_8gpqy")
+script = ExtResource("22_m1e3k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AltitudeAnte" unique_id=1547774127]
 position = Vector2(0.5, 27)
@@ -977,14 +981,43 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(2, 32.5)
 shape = SubResource("RectangleShape2D_b3o3e")
 
+[node name="warning" type="Sprite2D" parent="AltitudeAnte" unique_id=421599854]
+visible = false
+scale = Vector2(3, 3)
+texture = ExtResource("23_els08")
+script = ExtResource("25_ny240")
+
+[node name="ice_boom" type="AnimatedSprite2D" parent="AltitudeAnte/warning" unique_id=971825979]
+visible = false
+z_index = 1
+sprite_frames = SubResource("SpriteFrames_ithb8")
+frame_progress = 0.032950476
+
+[node name="Area2D" type="Area2D" parent="AltitudeAnte/warning/ice_boom" unique_id=977701427]
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AltitudeAnte/warning/ice_boom/Area2D" unique_id=416956962]
+shape = SubResource("RectangleShape2D_benyb")
+
+[node name="Timer" type="Timer" parent="AltitudeAnte" unique_id=1052062664]
+wait_time = 5.0
+autostart = true
+
+[node name="playerDetectionArea" type="Area2D" parent="AltitudeAnte" unique_id=1126558998]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AltitudeAnte/playerDetectionArea" unique_id=637326965]
+shape = SubResource("CircleShape2D_i4mhp")
+
 [node name="VersusVenus" type="CharacterBody2D" parent="." unique_id=311829167 groups=["enemy"]]
-position = Vector2(-619, -151)
+position = Vector2(577, -324)
 collision_layer = 2
-script = ExtResource("11_8gpqy")
+collision_mask = 2
+slide_on_ceiling = false
+script = SubResource("GDScript_els08")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="VersusVenus" unique_id=1162584910]
-position = Vector2(-0.5, 1.5)
-shape = SubResource("RectangleShape2D_3fngk")
+position = Vector2(-1, 0.5)
+shape = SubResource("CircleShape2D_ny240")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="VersusVenus" unique_id=1932034439]
 scale = Vector2(3, 3)
@@ -1033,192 +1066,29 @@ vertical_alignment = 1
 position = Vector2(-1, 1.5)
 shape = SubResource("RectangleShape2D_2yo7o")
 
-[node name="PoisonPluto" type="CharacterBody2D" parent="." unique_id=547927685 groups=["enemy"]]
-position = Vector2(640, -611)
-collision_layer = 2
-script = ExtResource("11_8gpqy")
+[node name="laserTimer" type="Timer" parent="VersusVenus" unique_id=2049110017]
+wait_time = 3.0
+autostart = true
+ignore_time_scale = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonPluto" unique_id=264488050]
-position = Vector2(2, 28)
-shape = SubResource("RectangleShape2D_ithb8")
-
-[node name="Sprite2D" type="AnimatedSprite2D" parent="PoisonPluto" unique_id=1389353503]
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_3ngi2")
-frame_progress = 0.5918885
-
-[node name="healthComponent" type="Node" parent="PoisonPluto" unique_id=1765015812 node_paths=PackedStringArray("body")]
-script = ExtResource("10_gjqqo")
-body = NodePath("..")
-
-[node name="enemyHealthbar" type="TextureProgressBar" parent="PoisonPluto" unique_id=51533528]
-anchors_preset = -1
-anchor_top = -0.13000001
-anchor_bottom = -0.13000001
-offset_left = -59.0
-offset_top = -75.0
-offset_right = 69.0
-offset_bottom = -43.0
-nine_patch_stretch = true
-texture_under = ExtResource("6_vm1d6")
-texture_over = ExtResource("7_ijh5i")
-texture_progress = ExtResource("8_fnyre")
-script = ExtResource("6_2a0ou")
-
-[node name="healthbarLabel" type="Label" parent="PoisonPluto/enemyHealthbar" unique_id=1872547573]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("7_2a0ou")
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="hitboxArea" type="Area2D" parent="PoisonPluto" unique_id=934819762]
-
-[node name="hitboxCollisionShape" type="CollisionShape2D" parent="PoisonPluto/hitboxArea" unique_id=1479516583]
-position = Vector2(3, 26)
-shape = SubResource("RectangleShape2D_ikl7q")
-
-[node name="RobotROB" type="CharacterBody2D" parent="." unique_id=865419719 groups=["enemy"]]
-position = Vector2(620, -383)
-collision_layer = 2
-script = ExtResource("11_8gpqy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RobotROB" unique_id=1217914150]
-position = Vector2(-2.5, 43)
-shape = SubResource("RectangleShape2D_rlge8")
-
-[node name="Sprite2D" type="AnimatedSprite2D" parent="RobotROB" unique_id=5037939]
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_3fngk")
-
-[node name="healthComponent" type="Node" parent="RobotROB" unique_id=1429072097 node_paths=PackedStringArray("body")]
-script = ExtResource("10_gjqqo")
-body = NodePath("..")
-
-[node name="enemyHealthbar" type="TextureProgressBar" parent="RobotROB" unique_id=655191020]
-anchors_preset = -1
-anchor_top = -0.13000001
-anchor_bottom = -0.13000001
-offset_left = -63.0
-offset_top = -50.0
-offset_right = 65.0
-offset_bottom = -18.0
-nine_patch_stretch = true
-texture_under = ExtResource("6_vm1d6")
-texture_over = ExtResource("7_ijh5i")
-texture_progress = ExtResource("8_fnyre")
-script = ExtResource("6_2a0ou")
-
-[node name="healthbarLabel" type="Label" parent="RobotROB/enemyHealthbar" unique_id=737145109]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("7_2a0ou")
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="hitboxArea" type="Area2D" parent="RobotROB" unique_id=450163162]
-
-[node name="hitboxCollisionShape" type="CollisionShape2D" parent="RobotROB/hitboxArea" unique_id=16572906]
-position = Vector2(-3, 43.25)
-shape = SubResource("RectangleShape2D_2qbk5")
-
-[node name="DaintyDaisy" type="CharacterBody2D" parent="." unique_id=1533822663 groups=["enemy"]]
-position = Vector2(644, -142)
-collision_layer = 2
-script = ExtResource("11_8gpqy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DaintyDaisy" unique_id=1783396407]
-position = Vector2(-0.5, 29.5)
-shape = SubResource("RectangleShape2D_45c8i")
-
-[node name="Sprite2D" type="AnimatedSprite2D" parent="DaintyDaisy" unique_id=282395402]
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_rlge8")
-
-[node name="healthComponent" type="Node" parent="DaintyDaisy" unique_id=1983877615 node_paths=PackedStringArray("body")]
-script = ExtResource("10_gjqqo")
-body = NodePath("..")
-
-[node name="enemyHealthbar" type="TextureProgressBar" parent="DaintyDaisy" unique_id=249108696]
-anchors_preset = -1
-anchor_top = -0.13000001
-anchor_bottom = -0.13000001
-offset_left = -63.0
-offset_top = -77.0
-offset_right = 65.0
-offset_bottom = -45.0
-nine_patch_stretch = true
-texture_under = ExtResource("6_vm1d6")
-texture_over = ExtResource("7_ijh5i")
-texture_progress = ExtResource("8_fnyre")
-script = ExtResource("6_2a0ou")
-
-[node name="healthbarLabel" type="Label" parent="DaintyDaisy/enemyHealthbar" unique_id=1306355236]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("7_2a0ou")
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-metadata/_edit_use_anchors_ = true
-
-[node name="hitboxArea" type="Area2D" parent="DaintyDaisy" unique_id=313925725]
-
-[node name="hitboxCollisionShape" type="CollisionShape2D" parent="DaintyDaisy/hitboxArea" unique_id=88523958]
-position = Vector2(-0.5, 31)
-shape = SubResource("RectangleShape2D_qf28k")
-
-[node name="CavalierCandy" type="CharacterBody2D" parent="." unique_id=282580885 groups=["enemy"]]
-position = Vector2(1, 44)
+[node name="PoisonPluto" type="CharacterBody2D" parent="." unique_id=282580885 groups=["enemy"]]
+position = Vector2(572, -574)
 collision_layer = 2
 script = ExtResource("27_cel00")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CavalierCandy" unique_id=532983804]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonPluto" unique_id=532983804]
 position = Vector2(7.5, 42)
 shape = SubResource("RectangleShape2D_ccafn")
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="CavalierCandy" unique_id=315098940]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="PoisonPluto" unique_id=315098940]
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_cjauo")
 
-[node name="healthComponent" type="Node" parent="CavalierCandy" unique_id=1598245346 node_paths=PackedStringArray("body")]
+[node name="healthComponent" type="Node" parent="PoisonPluto" unique_id=1598245346 node_paths=PackedStringArray("body")]
 script = ExtResource("10_gjqqo")
 body = NodePath("..")
 
-[node name="enemyHealthbar" type="TextureProgressBar" parent="CavalierCandy" unique_id=237392936]
+[node name="enemyHealthbar" type="TextureProgressBar" parent="PoisonPluto" unique_id=237392936]
 anchors_preset = -1
 anchor_top = -0.13000001
 anchor_bottom = -0.13000001
@@ -1232,7 +1102,7 @@ texture_over = ExtResource("7_ijh5i")
 texture_progress = ExtResource("8_fnyre")
 script = ExtResource("6_2a0ou")
 
-[node name="healthbarLabel" type="Label" parent="CavalierCandy/enemyHealthbar" unique_id=622777178]
+[node name="healthbarLabel" type="Label" parent="PoisonPluto/enemyHealthbar" unique_id=622777178]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1250,122 +1120,23 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="hitboxArea" type="Area2D" parent="CavalierCandy" unique_id=1486515050]
+[node name="hitboxArea" type="Area2D" parent="PoisonPluto" unique_id=1486515050]
 
-[node name="hitboxCollisionShape" type="CollisionShape2D" parent="CavalierCandy/hitboxArea" unique_id=1978062244]
+[node name="hitboxCollisionShape" type="CollisionShape2D" parent="PoisonPluto/hitboxArea" unique_id=1978062244]
 position = Vector2(5, 44)
 shape = SubResource("RectangleShape2D_5pxqk")
 
-[node name="BlobbyBlobfish" type="CharacterBody2D" parent="." unique_id=1821295159 groups=["enemy"]]
-position = Vector2(-235, -439)
-collision_layer = 2
-script = ExtResource("11_8gpqy")
+[node name="candy_shot" type="AnimatedSprite2D" parent="PoisonPluto" unique_id=1542838595 groups=["candy"]]
+visible = false
+sprite_frames = SubResource("SpriteFrames_benyb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BlobbyBlobfish" unique_id=56746004]
-position = Vector2(-0.5, 24.25)
-shape = SubResource("RectangleShape2D_cel00")
+[node name="Area2D" type="Area2D" parent="PoisonPluto/candy_shot" unique_id=110457260]
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="BlobbyBlobfish" unique_id=1870035097]
-scale = Vector2(3, 3)
-sprite_frames = SubResource("SpriteFrames_45c8i")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PoisonPluto/candy_shot/Area2D" unique_id=400050017]
+shape = SubResource("RectangleShape2D_55xop")
 
-[node name="healthComponent" type="Node" parent="BlobbyBlobfish" unique_id=64181427 node_paths=PackedStringArray("body")]
-script = ExtResource("10_gjqqo")
-body = NodePath("..")
-
-[node name="enemyHealthbar" type="TextureProgressBar" parent="BlobbyBlobfish" unique_id=815924310]
-anchors_preset = -1
-anchor_top = -0.13000001
-anchor_bottom = -0.13000001
-offset_left = -66.0
-offset_top = -55.0
-offset_right = 62.0
-offset_bottom = -23.0
-nine_patch_stretch = true
-texture_under = ExtResource("6_vm1d6")
-texture_over = ExtResource("7_ijh5i")
-texture_progress = ExtResource("8_fnyre")
-script = ExtResource("6_2a0ou")
-
-[node name="healthbarLabel" type="Label" parent="BlobbyBlobfish/enemyHealthbar" unique_id=1341443531]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("7_2a0ou")
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="hitboxArea" type="Area2D" parent="BlobbyBlobfish" unique_id=440792092]
-
-[node name="hitboxCollisionShape" type="CollisionShape2D" parent="BlobbyBlobfish/hitboxArea" unique_id=495837559]
-position = Vector2(1, 63.5)
-shape = SubResource("RectangleShape2D_ce5jt")
-
-[node name="INGRID" type="CharacterBody2D" parent="." unique_id=66121471 groups=["enemy"]]
-position = Vector2(246, -430)
-collision_layer = 2
-script = ExtResource("11_8gpqy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="INGRID" unique_id=1808005031]
-position = Vector2(-3.5, 18)
-shape = SubResource("RectangleShape2D_6m5re")
-
-[node name="Sprite2D" type="AnimatedSprite2D" parent="INGRID" unique_id=840897071]
-scale = Vector2(2, 2)
-sprite_frames = SubResource("SpriteFrames_1t7bn")
-frame_progress = 0.8786748
-
-[node name="healthComponent" type="Node" parent="INGRID" unique_id=42149685 node_paths=PackedStringArray("body")]
-script = ExtResource("10_gjqqo")
-body = NodePath("..")
-
-[node name="enemyHealthbar" type="TextureProgressBar" parent="INGRID" unique_id=723917354]
-anchors_preset = -1
-anchor_top = -0.13000001
-anchor_bottom = -0.13000001
-offset_left = -64.0
-offset_top = -64.0
-offset_right = 64.0
-offset_bottom = -32.0
-nine_patch_stretch = true
-texture_under = ExtResource("6_vm1d6")
-texture_over = ExtResource("7_ijh5i")
-texture_progress = ExtResource("8_fnyre")
-script = ExtResource("6_2a0ou")
-
-[node name="healthbarLabel" type="Label" parent="INGRID/enemyHealthbar" unique_id=1056417288]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("7_2a0ou")
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="hitboxArea" type="Area2D" parent="INGRID" unique_id=2145057564]
-
-[node name="hitboxCollisionShape" type="CollisionShape2D" parent="INGRID/hitboxArea" unique_id=486079863]
-position = Vector2(-4, 17.5)
-shape = SubResource("RectangleShape2D_2yo7o")
+[node name="candyshot_timer" type="Timer" parent="PoisonPluto" unique_id=932140964]
+autostart = true
 
 [node name="flashScreen" type="ColorRect" parent="." unique_id=1052181843]
 process_mode = 3
@@ -1390,11 +1161,24 @@ tile_set = SubResource("TileSet_ithb8")
 [node name="ColorRect" type="ColorRect" parent="TileMapLayer" unique_id=1867755784]
 z_index = -4
 offset_left = -1923.0
-offset_top = -1394.0
+offset_top = -1386.0
 offset_right = 2066.0
-offset_bottom = 1425.0
+offset_bottom = 1433.0
 color = Color(0.1254902, 0.18039216, 0.21568628, 1)
 metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=253152216]
+process_mode = 3
+script = ExtResource("35_els08")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1549625525]
+process_mode = 3
+stream = ExtResource("36_ny240")
+volume_db = 3.0
+autoplay = true
+mix_target = 1
+playback_type = 1
+script = ExtResource("37_13mqc")
 
 [connection signal="value_changed" from="player/playerHealthbar" to="player/playerHealthbar" method="_on_value_changed"]
 [connection signal="value_changed" from="enemyPlaceholder/enemyHealthbar" to="enemyPlaceholder/enemyHealthbar" method="_on_value_changed"]
@@ -1403,22 +1187,19 @@ metadata/_edit_use_anchors_ = true
 [connection signal="dialogue_start" from="TutorialTommy/dialogueArea2D" to="TutorialTommy" method="_on_dialogue_area_2d_dialogue_start"]
 [connection signal="summon" from="TutorialTommy/dialogueComponent" to="." method="_on_dialogue_component_summon"]
 [connection signal="value_changed" from="TutorialTommy/enemyHealthbar" to="TutorialTommy/enemyHealthbar" method="_on_value_changed"]
+[connection signal="timeout" from="TutorialTommy/timescaleTimer" to="TutorialTommy" method="_on_timescale_timer_timeout"]
 [connection signal="value_changed" from="GeneralGin/enemyHealthbar" to="GeneralGin/enemyHealthbar" method="_on_value_changed"]
 [connection signal="body_entered" from="GeneralGin/hitboxArea" to="GeneralGin" method="_on_hitbox_area_body_entered"]
 [connection signal="timeout" from="GeneralGin/dashTimer" to="GeneralGin" method="_on_dash_timer_timeout"]
 [connection signal="value_changed" from="AltitudeAnte/enemyHealthbar" to="AltitudeAnte/enemyHealthbar" method="_on_value_changed"]
 [connection signal="body_entered" from="AltitudeAnte/hitboxArea" to="AltitudeAnte" method="_on_hitbox_area_body_entered"]
+[connection signal="body_entered" from="AltitudeAnte/warning/ice_boom/Area2D" to="AltitudeAnte" method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="AltitudeAnte/Timer" to="AltitudeAnte" method="_on_timer_timeout"]
+[connection signal="body_entered" from="AltitudeAnte/playerDetectionArea" to="AltitudeAnte" method="_on_player_detection_area_body_entered"]
 [connection signal="value_changed" from="VersusVenus/enemyHealthbar" to="VersusVenus/enemyHealthbar" method="_on_value_changed"]
 [connection signal="body_entered" from="VersusVenus/hitboxArea" to="VersusVenus" method="_on_hitbox_area_body_entered"]
+[connection signal="timeout" from="VersusVenus/laserTimer" to="VersusVenus" method="_on_laser_timer_timeout"]
 [connection signal="value_changed" from="PoisonPluto/enemyHealthbar" to="PoisonPluto/enemyHealthbar" method="_on_value_changed"]
 [connection signal="body_entered" from="PoisonPluto/hitboxArea" to="PoisonPluto" method="_on_hitbox_area_body_entered"]
-[connection signal="value_changed" from="RobotROB/enemyHealthbar" to="RobotROB/enemyHealthbar" method="_on_value_changed"]
-[connection signal="body_entered" from="RobotROB/hitboxArea" to="RobotROB" method="_on_hitbox_area_body_entered"]
-[connection signal="value_changed" from="DaintyDaisy/enemyHealthbar" to="DaintyDaisy/enemyHealthbar" method="_on_value_changed"]
-[connection signal="body_entered" from="DaintyDaisy/hitboxArea" to="DaintyDaisy" method="_on_hitbox_area_body_entered"]
-[connection signal="value_changed" from="CavalierCandy/enemyHealthbar" to="CavalierCandy/enemyHealthbar" method="_on_value_changed"]
-[connection signal="body_entered" from="CavalierCandy/hitboxArea" to="CavalierCandy" method="_on_hitbox_area_body_entered"]
-[connection signal="value_changed" from="BlobbyBlobfish/enemyHealthbar" to="BlobbyBlobfish/enemyHealthbar" method="_on_value_changed"]
-[connection signal="body_entered" from="BlobbyBlobfish/hitboxArea" to="BlobbyBlobfish" method="_on_hitbox_area_body_entered"]
-[connection signal="value_changed" from="INGRID/enemyHealthbar" to="INGRID/enemyHealthbar" method="_on_value_changed"]
-[connection signal="body_entered" from="INGRID/hitboxArea" to="INGRID" method="_on_hitbox_area_body_entered"]
+[connection signal="body_entered" from="PoisonPluto/candy_shot/Area2D" to="PoisonPluto" method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="PoisonPluto/candyshot_timer" to="PoisonPluto" method="_on_candyshot_timer_timeout"]

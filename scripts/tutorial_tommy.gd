@@ -7,8 +7,10 @@ extends CharacterBody2D
 @onready var sprite : AnimatedSprite2D = $Sprite2D
 @onready var healthbar : TextureProgressBar = $enemyHealthbar
 @onready var hitboxArea : Area2D = $hitboxArea
+@onready var aTimer : Timer = $timescaleTimer
+@onready var crank : TextureProgressBar = $timescaleTimer/TextureProgressBar
 
-const max_health : float = 100.0
+const max_health : float = 999999999.0
 
 var speechDone : bool = false
 
@@ -31,13 +33,31 @@ const dialogueLines : PackedStringArray = [
 	"Now, I suppose you're off to slay our kind...",
 	"...have your fun...",
 	"...and beat this game.",
-	"But this isn't a game to us.",
-	"You thought we were going to let you...",
+	"Did you think we were going to let you...",
 	"...survive the tutorial?",
 	"...",
-	"No. Prepare to die.",
+	"No.",
+	"/crank",
+	"Magical Artifact: Crank!",
+	"Bring the future here!",
 	"/summon"
 ]
+
+const dialogue_lines2 : PackedStringArray = [
+	"Well...",
+	"I'll give you credit.",
+	"You beat every one of us...",
+	"EXCEPT FOR ME! HAHA!",
+	"I'M A TRAINING DUMMY! I'm IMMORTAL!",
+	"Wait...",
+	"...why do I feel kind of...",
+	"/disintegrate",
+	"...dusty?",
+	"The crank...time's moving too fast!",
+	"I'M AGING TO DUST!",
+	"NOOO!!!!!"
+]
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,6 +66,7 @@ func _ready() -> void:
 	
 	sprite.play()
 	SignalBus.summon_done.connect(summon_done)
+	SignalBus.end_of_game.connect(end_of_game)
 	pass_on_dialogue_component()
 	readyHealthComponent()
 	pass # Replace with function body.
@@ -62,6 +83,8 @@ func _process(delta: float) -> void:
 
 func pass_on_dialogue_component() -> void:
 	dialogueComponent.body = self
+	dialogueComponent.sprite = sprite
+	dialogueComponent.crank = crank
 	#dialogueComponent.dialogue_sprite = load(dialogue_sprite_path)
 	pass
 
@@ -84,5 +107,13 @@ func summon_done() -> void:
 	healthbar.visible = true
 	speechDone = true
 	hitboxArea.process_mode = Node.PROCESS_MODE_INHERIT
+	await get_tree().create_timer(2.5).timeout
 	hitboxArea.monitoring = true
 	pass
+
+func end_of_game() -> void:
+	dialogueComponent.start_dialogue(dialogue_lines2)
+
+func _exit_tree() -> void:
+	aTimer.stop()
+	Engine.time_scale = 1

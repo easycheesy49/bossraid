@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0ctc2e1o0r3a"
+path="res://.godot/imported/[CALAMITY] Eulogy for the ego.wav-2d5a6eec835a43c1b5d80d8603e7aacd.sample"
+
+[deps]
+
+source_file="res://assets/sfx/[CALAMITY] Eulogy for the ego.wav"
+dest_files=["res://.godot/imported/[CALAMITY] Eulogy for the ego.wav-2d5a6eec835a43c1b5d80d8603e7aacd.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
