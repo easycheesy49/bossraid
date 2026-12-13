@@ -10,6 +10,8 @@ extends CharacterBody2D
 @onready var aTimer : Timer = $timescaleTimer
 @onready var crank : TextureProgressBar = $timescaleTimer/TextureProgressBar
 
+@onready var spacetext : Label = $pressSpaceOnMe
+
 const max_health : float = 999999999.0
 
 var speechDone : bool = false
@@ -17,10 +19,11 @@ var speechDone : bool = false
 #const dialogue_sprite_path := "res://assets/icon.svg"
 
 const dialogueLines : PackedStringArray = [
-	"/summon",
+	#"/crank",
+	#"/summon",
 	"Welcome to the Tutorial, player.",
 	"I suppose you're playing...",
-	"...to slay the Eleven Demon Lords...",
+	"...to slay the Five Demon Lords...",
 	"And my duty is to give you basic training.",
 	"Use the WASD keys to move around.",
 	"Press shift to block.",
@@ -38,7 +41,8 @@ const dialogueLines : PackedStringArray = [
 	"...",
 	"No.",
 	"/crank",
-	"Magical Artifact: Crank!",
+	"Crank!",
+	"Speed up time!",
 	"Bring the future here!",
 	"/summon"
 ]
@@ -98,6 +102,8 @@ func readyHealthComponent() -> void:
 	healthComponent.initialize_health()
 
 func _on_dialogue_area_2d_dialogue_start() -> void:
+	var tween = create_tween()
+	tween.tween_property(spacetext, "self_modulate", Color.TRANSPARENT, 0.5)
 	if speechDone != true:
 		dialogueComponent.start_dialogue(dialogueLines)
 		print("done")

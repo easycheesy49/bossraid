@@ -2,6 +2,7 @@
 
 [ext_resource type="FontFile" uid="uid://cx55w3xck3cj4" path="res://assets/VT323-Regular.ttf" id="1_cvkkj"]
 [ext_resource type="Script" uid="uid://bjxaokqu0t7ek" path="res://scripts/win_button.gd" id="2_cvkkj"]
+[ext_resource type="Script" uid="uid://p3c6yndfd1q0" path="res://scripts/audio_stream_player.gd" id="3_q0i4c"]
 
 [node name="Control" type="Control" unique_id=1221753767]
 layout_mode = 3
@@ -65,3 +66,7 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_cvkkj")
 theme_override_font_sizes/font_size = 50
 text = "PLAY AGAIN?"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="ColorRect/winButton" unique_id=2122201037]
+process_mode = 3
+script = ExtResource("3_q0i4c")

@@ -84,13 +84,13 @@ func attack() -> void:
 	
 	currently_attacking = true
 	
-	var mouse_position = body.get_global_mouse_position()
+	var mouse_position = body.get_local_mouse_position()
 	attack_sprite.global_position = body.global_position + body.get_local_mouse_position().normalized() * 100
-	attack_sprite.look_at(mouse_position)
+	attack_sprite.look_at(mouse_position.normalized() * 1000)
 	attack_sprite.visible = true
 	attack_sprite.play("default")
 	attack_cooldown.start()
-	
+	SignalBus.play_audio.emit("res://assets/sfx/2098_whoosh-05.wav")
 	var already_hit_enemies := []
 	
 	while attack_sprite.is_playing():

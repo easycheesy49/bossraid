@@ -33,6 +33,7 @@ func _on_candyshot_timer_timeout() -> void:
 	
 	var shotTween := create_tween()
 	shotTween.tween_property(newShot, "global_position", get_player_position(), 1.9)
+	#SignalBus.play_audio.emit("res://assets/sfx/1191_clearing-throat-02.wav")
 	await shotTween.finished
 	await get_tree().create_timer(.1).timeout
 	newShot.queue_free()

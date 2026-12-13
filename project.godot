@@ -30,6 +30,7 @@ window/stretch/aspect="expand"
 
 enemy="is an enemy entity to the player."
 player="is the controllable player character"
+og_audio_player=""
 
 [input]
 

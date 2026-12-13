@@ -42,7 +42,11 @@ func start_dialogue(dialogueLines : PackedStringArray) -> void:
 			await SignalBus.summon_done
 			break
 		elif line == "/crank":
+			var player = get_tree().get_first_node_in_group("player") as CharacterBody2D
+			crank.reparent(player)
 			crank.visible = true
+			var tween3= create_tween()
+			tween3.tween_property(crank, "global_position", player.global_position + Vector2(-30, -125), 1)
 			line = ""
 		elif line == "/disintegrate":
 			var newTween = create_tween()

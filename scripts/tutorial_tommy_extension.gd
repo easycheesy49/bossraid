@@ -16,7 +16,7 @@ func _crank(num : float) -> void:
 	current_crank += num
 	Engine.time_scale = current_crank
 	@warning_ignore("narrowing_conversion")
-	current_crank_number = (current_crank - 1) * 10/2
+	current_crank_number = (current_crank - 1) * 10
 
 
 func timer_start() -> void:
@@ -24,5 +24,5 @@ func timer_start() -> void:
 	pass
 
 func _on_timescale_timer_timeout() -> void:
-	if current_crank_number < 12: _crank(0.2)
+	if current_crank_number < 12: _crank(0.1)
 	pass # Replace with function body.

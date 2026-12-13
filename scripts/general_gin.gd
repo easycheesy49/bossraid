@@ -19,7 +19,9 @@ func dash_attack() -> void:
 	for i in get_tree().get_nodes_in_group("player"):
 		var player = i as CharacterBody2D
 		var player_position = player.global_position
-		velocity = global_position.direction_to(player_position).normalized() * speed
+		if global_position.distance_to(player_position) >= 50:
+			#SignalBus.play_audio.emit("res://assets/sfx/universfield-human-roar-250239.mp3")
+			velocity = global_position.direction_to(player_position).normalized() * speed
 		#var tween = create_tween()
 		#collision_layer = 2
 		#tween.tween_property(self, "global_position", player_position, 0.5).set_trans(Tween.TRANS_EXPO)

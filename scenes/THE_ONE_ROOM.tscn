@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://cspheombvpeyl" path="res://scripts/flash_screen.gd" id="19_odyh0"]
 [ext_resource type="Texture2D" uid="uid://c6m0hqp132txu" path="res://assets/tutorial_tommy.png" id="19_pxjje"]
 [ext_resource type="Script" uid="uid://be3kjgnvxsry4" path="res://scripts/general_gin.gd" id="19_xb5po"]
-[ext_resource type="Texture2D" uid="uid://dmqchuq13dxqo" path="res://assets/tilesheet.png" id="20_1v2iw"]
+[ext_resource type="Texture2D" uid="uid://yy5rhv3asu4v" path="res://assets/tilesheet.png" id="20_1v2iw"]
 [ext_resource type="Texture2D" uid="uid://ddg5bynm1bhsg" path="res://assets/general_gin.png" id="20_3ngi2"]
 [ext_resource type="Script" uid="uid://bcy83ycun4vdu" path="res://scripts/timescale_timer.gd" id="20_758pq"]
 [ext_resource type="Texture2D" uid="uid://54a32jm26e7p" path="res://assets/crank_under.png" id="20_x5yc5"]
@@ -509,6 +509,8 @@ tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_xb5po")
 
+[sub_resource type="AudioStream" id="AudioStream_0m8u2"]
+
 [node name="Node2D" type="Node2D" unique_id=610395339]
 script = ExtResource("1_epu0f")
 
@@ -830,7 +832,7 @@ shape = SubResource("RectangleShape2D_2yo7o")
 
 [node name="timescaleTimer" type="Timer" parent="TutorialTommy" unique_id=1977231602]
 process_mode = 3
-wait_time = 10.0
+wait_time = 5.0
 ignore_time_scale = true
 script = ExtResource("20_758pq")
 
@@ -863,6 +865,19 @@ vertical_alignment = 1
 [node name="Timer" type="Timer" parent="TutorialTommy/timescaleTimer/TextureProgressBar/Label" unique_id=1216116437]
 wait_time = 0.1
 one_shot = true
+
+[node name="pressSpaceOnMe" type="Label" parent="TutorialTommy" unique_id=1268510865]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -58.0
+offset_top = -107.0
+offset_right = 58.0
+offset_bottom = -84.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("7_2a0ou")
+theme_override_font_sizes/font_size = 24
+text = "Press Space on me!"
 
 [node name="GeneralGin" type="CharacterBody2D" parent="." unique_id=379857189 groups=["enemy"]]
 position = Vector2(-621, -605)
@@ -1167,8 +1182,40 @@ offset_bottom = 1433.0
 color = Color(0.1254902, 0.18039216, 0.21568628, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=253152216]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=253152216 groups=["og_audio_player"]]
 process_mode = 3
+stream = SubResource("AudioStream_0m8u2")
+max_polyphony = 10
+script = ExtResource("35_els08")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayer" unique_id=346497289 groups=["og_audio_player"]]
+process_mode = 3
+stream = SubResource("AudioStream_0m8u2")
+max_polyphony = 10
+script = ExtResource("35_els08")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayer/AudioStreamPlayer" unique_id=1203305754 groups=["og_audio_player"]]
+process_mode = 3
+stream = SubResource("AudioStream_0m8u2")
+max_polyphony = 10
+script = ExtResource("35_els08")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayer/AudioStreamPlayer/AudioStreamPlayer" unique_id=917588376 groups=["og_audio_player"]]
+process_mode = 3
+stream = SubResource("AudioStream_0m8u2")
+max_polyphony = 10
+script = ExtResource("35_els08")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayer/AudioStreamPlayer/AudioStreamPlayer/AudioStreamPlayer" unique_id=1521160697 groups=["og_audio_player"]]
+process_mode = 3
+stream = SubResource("AudioStream_0m8u2")
+max_polyphony = 10
+script = ExtResource("35_els08")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="AudioStreamPlayer/AudioStreamPlayer/AudioStreamPlayer/AudioStreamPlayer/AudioStreamPlayer" unique_id=962957642 groups=["og_audio_player"]]
+process_mode = 3
+stream = SubResource("AudioStream_0m8u2")
+max_polyphony = 10
 script = ExtResource("35_els08")
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=1549625525]
@@ -1177,6 +1224,7 @@ stream = ExtResource("36_ny240")
 volume_db = 3.0
 autoplay = true
 mix_target = 1
+max_polyphony = 10
 playback_type = 1
 script = ExtResource("37_13mqc")
 

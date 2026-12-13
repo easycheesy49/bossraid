@@ -10,7 +10,7 @@ extends CharacterBody2D
 @onready var attack_sprite : AnimatedSprite2D = $attackAnimatedSprite
 @onready var attack_sprite_area : Area2D = $attackAnimatedSprite/Area2D
 
-const attack_damage : float = 999.0
+const attack_damage : float = 9.0
 const block_damage_reduction : float = 0.5
 const max_health : float = 100.0
 const SPEED = 400.0

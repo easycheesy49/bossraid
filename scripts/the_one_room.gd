@@ -42,8 +42,9 @@ func _on_dialogue_component_summon() -> void:
 		if lord != TT:
 			flash_screen.flash(self)
 			lord.process_mode = Node.PROCESS_MODE_INHERIT
+			SignalBus.play_audio.emit("res://assets/sfx/1794_button-click-60.wav")
 			lord.visible = true
-			await get_tree().create_timer(0.07).timeout
+			await get_tree().create_timer(0.7).timeout
 	
 	SignalBus.summon_done.emit()
 	pass # Replace with function body.
